@@ -3,10 +3,10 @@ import rehypeMathjax from 'rehype-mathjax/svg';
 import rehypeUnwrapImages from 'rehype-unwrap-images';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
+import { FeatureLink } from '#src/features/hooks.tsx';
 import { BlockquoteRenderer } from './Renderers/blockquote-renderer.js';
 import { CodeRenderer } from './Renderers/code-renderer.tsx';
 import { ImageVideoRenderer } from './Renderers/image-video-renderer.tsx';
-import { LinkRenderer } from './Renderers/link-renderer.tsx';
 import { ParagraphRenderer } from './Renderers/paragraph-renderer.tsx';
 import { TableRenderer } from './Renderers/table-renderer.tsx';
 import { TdRenderer } from './Renderers/td-renderer.tsx';
@@ -24,8 +24,9 @@ const CoursesMarkdownBody = ({
   return (
     <ReactMarkdown
       components={{
+        // A link a feature claims becomes its component
         a: ({ children, href }) => (
-          <LinkRenderer href={href}>{children}</LinkRenderer>
+          <FeatureLink href={href}>{children}</FeatureLink>
         ),
         blockquote: ({ children }) => (
           <BlockquoteRenderer mode={'light'}>{children}</BlockquoteRenderer>

@@ -20,14 +20,14 @@ export const Route = createFileRoute(
 function Credits() {
   const { t } = useTranslation();
 
-  const { course, courseProgress } = useContext(CourseContext);
+  const { course, courseProgress, featureData } = useContext(CourseContext);
 
   return (
     <PageLayout
       title={t('words.credits')}
       layoutSize="base"
       overTitleMobile={course ? course.name : undefined}
-      {...courseNavbar(course, courseProgress?.[0])}
+      {...courseNavbar(course, courseProgress?.[0], featureData)}
     >
       {course && (
         <div className="flex flex-col w-full gap-8 md:gap-14">

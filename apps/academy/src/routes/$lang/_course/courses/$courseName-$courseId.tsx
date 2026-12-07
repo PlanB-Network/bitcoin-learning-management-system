@@ -33,12 +33,14 @@ import { TbCheck } from 'react-icons/tb';
 import ReactMarkdown from 'react-markdown';
 import { z } from 'zod';
 import SignInIconLight from '#src/assets/icons/profile_log_in_light.svg';
+import { academy } from '#src/brands/academy.ts';
 import { AuthModal } from '#src/components/AuthModals/auth-modal.js';
 import { AuthModalState } from '#src/components/AuthModals/props.js';
 import { AuthorCard } from '#src/components/author-card.tsx';
 import { LinkRenderer } from '#src/components/Markdown/Renderers/link-renderer.tsx';
 import { PageLayout } from '#src/components/page-layout.tsx';
 import { ProfessorCardReduced } from '#src/components/professor-card.tsx';
+import { useCourseFeatureData } from '#src/features/use-course-feature-data.ts';
 import { useDisclosure } from '#src/hooks/use-disclosure.js';
 import { CourseCurriculum } from '#src/patterns/course-curriculum.tsx';
 import { useAuthModal } from '#src/providers/auth.tsx';
@@ -51,6 +53,10 @@ import { base64ToBlob } from '#src/utils/misc.ts';
 import { trpc } from '#src/utils/trpc.js';
 import { AddEmailModal } from '../../dashboard/-components/add-email-modal.tsx';
 import { CoursePaymentModal } from './-components/payment-modal/course-payment-modal.tsx';
+import { courseNavbar } from './$courseSlug/-utils/course-navbar.tsx';
+
+// The presentation page is the overview tab (`courseTabs.overviewHome`)
+const COURSE_HOME_IS_OVERVIEW = academy.features.courseTabs.overviewHome;
 
 const PresentationMarkdownBody = lazy(
   () => import('#src/components/Markdown/presentation-markdown-body.tsx'),
@@ -129,6 +135,9 @@ function CourseDetails() {
       },
     ),
   );
+
+  // Data for the feature tabs of this page's course tab row
+  const featureData = useCourseFeatureData(course?.id, course?.language);
 
   const { data: userCourseProgress, isFetched: isProgressFetched } = useQuery(
     trpc.user.courses.getProgress.queryOptions(
@@ -882,8 +891,12 @@ function CourseDetails() {
       className="relative"
       title={course?.name}
       hideTitle
+      // This page is the course's overview tab (`courseTabs.overviewHome`)
+      {...(COURSE_HOME_IS_OVERVIEW && course && !isLiveClassBlocked
+        ? courseNavbar(course, userCourseProgress?.[0], featureData)
+        : {})}
       backLink={
-        isFetched && course && !isLiveClassBlocked
+        !COURSE_HOME_IS_OVERVIEW && isFetched && course && !isLiveClassBlocked
           ? {
               text:
                 course?.teachingFormat === TeachingFormat.ProfessorLed
@@ -916,6 +929,11 @@ function CourseDetails() {
             <CourseCurriculum
               course={course}
               courseHasToBePurchased={courseHasToBePurchased}
+              // This page is the overview tab, it shows the progress too
+              completedChapters={userCourseProgress?.[0]?.chapters.map(
+                (chapter) => chapter.chapterId,
+              )}
+              nextChapter={userCourseProgress?.[0]?.nextChapter?.chapterId}
               hideGithubLink
               className="self-start"
             >

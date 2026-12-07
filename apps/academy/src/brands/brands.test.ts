@@ -17,9 +17,14 @@ describe('academy config: defaults', () => {
     for (const on of Object.values(DEFAULT_FEATURES.sections)) {
       assert.strictEqual(on, true);
     }
+    assert.deepStrictEqual(DEFAULT_FEATURES.courseTabs, {
+      overviewHome: false,
+      last: [],
+    });
     assert.strictEqual(DEFAULT_FEATURES.quoteStyle, 'planb');
     assert.strictEqual(DEFAULT_FEATURES.coverStyle, 'square');
     assert.strictEqual(DEFAULT_FEATURES.tutorialNav, 'back');
+    assert.deepStrictEqual(DEFAULT_FEATURES.simulatorOrigins, []);
   });
 
   it('fill in whatever a config leaves out, section by section', () => {
@@ -40,6 +45,8 @@ describe('academy config: defaults', () => {
 
   it('refuse a config they cannot read, naming the academy', () => {
     for (const [input, message] of [
+      [{ features: { simulatorOrigins: ['ftp://x'] } }, /not an origin/],
+      [{ features: { simulatorOrigins: ['https://x/a'] } }, /not an origin/],
       [{ features: { book: true } }, /unknown feature "book"/],
       [{ features: { sections: { lab: false } } }, /unknown section "lab"/],
       [{ identity: { logos: {} } }, /unknown identity key "logos"/],

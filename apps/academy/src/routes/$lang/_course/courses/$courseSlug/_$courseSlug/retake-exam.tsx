@@ -32,7 +32,7 @@ export const Route = createFileRoute(
 function CourseRetakeExam() {
   const { t } = useTranslation();
   const params = Route.useParams();
-  const { course, courseProgress } = useContext(CourseContext);
+  const { course, courseProgress, featureData } = useContext(CourseContext);
 
   const { data: examResults, isFetched: isExamResultsFetched } = useQuery(
     trpc.user.courses.getAllUserCourseExamResults.queryOptions({
@@ -51,7 +51,7 @@ function CourseRetakeExam() {
       title={t('courses.exam.scoreAndDiploma')}
       layoutSize="max"
       overTitleMobile={course ? course.name : undefined}
-      {...courseNavbar(course, courseProgress?.[0])}
+      {...courseNavbar(course, courseProgress?.[0], featureData)}
     >
       {course && (
         <div className="flex flex-col w-full">

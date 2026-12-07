@@ -19,7 +19,8 @@ const extractRepositoryFromUrl = (url: string) => {
   return url.split('/').splice(-1)[0].replace('.git', '');
 };
 
-const computeSyncDirectory = (syncPath: string, url: string) => {
+/** Where the sync keeps the clone of a repository (`<syncPath>/<repo name>`). */
+export const computeSyncDirectory = (syncPath: string, url: string) => {
   return path.join(syncPath, extractRepositoryFromUrl(url));
 };
 

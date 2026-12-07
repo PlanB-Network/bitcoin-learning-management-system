@@ -9,6 +9,7 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import type { i18n } from 'i18next';
 import { isSectionHidden } from '#src/brands/sections.ts';
 import { ErrorBoundary } from '#src/components/error-boundary.tsx';
+import { showDevtools } from '#src/features/devtools.ts';
 import { LANGUAGES } from '#src/utils/i18n.ts';
 import { router } from './-router.tsx';
 
@@ -28,7 +29,7 @@ export const Route = createRootRouteWithContext<{
         <Outlet />
       </ErrorBoundary>
 
-      {process.env.NODE_ENV === 'development' ? (
+      {process.env.NODE_ENV === 'development' && showDevtools() ? (
         <TanStackDevtools
           config={{
             position: 'bottom-right',

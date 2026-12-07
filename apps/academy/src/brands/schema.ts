@@ -86,6 +86,21 @@ export interface Sections {
 export interface Features {
   /** Plan ₿ Academy sections, all on by default. */
   sections: Sections;
+  /** The course tab row. */
+  courseTabs: {
+    /**
+     * The presentation page of a course (`/courses/<name>-<id>`) is its
+     * overview tab, first of the row, and `/courses/<id>/overview` sends to
+     * it. Off: Plan ₿ Academy's separate overview tab.
+     */
+    overviewHome: boolean;
+    /**
+     * Tab ids that close the row, in this order, after every other tab
+     * (feature tabs included). A tab the course does not have is skipped.
+     * Empty: Plan ₿ Academy's order.
+     */
+    last: readonly string[];
+  };
   /**
    * Markdown quotes. `'planb'`: centred between big quote marks. `'book'`:
    * the course book's quote, an accent bar, a light tint, italic.
@@ -103,13 +118,20 @@ export interface Features {
    * subcategories.
    */
   tutorialNav: 'back' | 'tabs';
+  /**
+   * Origins serving the simulator engine, e.g. `https://simulator.example`.
+   * A mission link to one of them opens the simulator beside the course;
+   * empty: every mission link stays a plain link.
+   */
+  simulatorOrigins: readonly string[];
 }
 
 /** What an academy's `config.ts` writes: only what differs from the defaults. */
 export interface BrandInput {
   identity?: Identity;
-  features?: Partial<Omit<Features, 'sections'>> & {
+  features?: Partial<Omit<Features, 'sections' | 'courseTabs'>> & {
     sections?: Partial<Sections>;
+    courseTabs?: Partial<Features['courseTabs']>;
   };
 }
 
@@ -133,9 +155,11 @@ export const DEFAULT_FEATURES: Features = {
     labs: true,
     about: true,
   },
+  courseTabs: { overviewHome: false, last: [] },
   quoteStyle: 'planb',
   coverStyle: 'square',
   tutorialNav: 'back',
+  simulatorOrigins: [],
 };
 
 /** Typed config of an academy (`export default defineBrand({ … })`). */
@@ -157,10 +181,22 @@ const unknownKeys = (
   known: readonly string[],
 ): string[] => Object.keys(value ?? {}).filter((key) => !known.includes(key));
 
+const isOrigin = (origin: string): boolean => {
+  try {
+    const url = new URL(origin);
+    return (
+      (url.protocol === 'https:' || url.protocol === 'http:') &&
+      url.origin === origin.replace(/\/$/, '')
+    );
+  } catch {
+    return false;
+  }
+};
+
 /** The mistakes of a resolved config, as short sentences (none = valid). */
 export const brandErrors = (
   input: BrandInput,
-  _features: Features,
+  features: Features,
 ): string[] => {
   const errors = [
     ...unknownKeys(input, ['identity', 'features']).map(
@@ -176,6 +212,13 @@ export const brandErrors = (
       input.features?.sections,
       Object.keys(DEFAULT_FEATURES.sections),
     ).map((key) => `unknown section "${key}"`),
+    ...unknownKeys(
+      input.features?.courseTabs,
+      Object.keys(DEFAULT_FEATURES.courseTabs),
+    ).map((key) => `unknown courseTabs key "${key}"`),
+    ...features.simulatorOrigins
+      .filter((origin) => !isOrigin(origin))
+      .map((origin) => `simulatorOrigins: "${origin}" is not an origin`),
   ];
   const accent = input.identity?.accent;
   if (accent !== undefined && !isAccent(accent)) {
@@ -193,6 +236,10 @@ export const resolveBrand = (id: string, input: BrandInput): BrandConfig => {
     ...DEFAULT_FEATURES,
     ...input.features,
     sections: { ...DEFAULT_FEATURES.sections, ...input.features?.sections },
+    courseTabs: {
+      ...DEFAULT_FEATURES.courseTabs,
+      ...input.features?.courseTabs,
+    },
   };
   const errors = brandErrors(input, features);
   if (errors.length > 0) {

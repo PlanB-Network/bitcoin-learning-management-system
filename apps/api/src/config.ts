@@ -66,6 +66,13 @@ export const protectSyncRoute: boolean = getenv('PROTECT_SYNC_ROUTE', true);
 export const requestLogging: boolean = getenv('REQUEST_LOGGING', false);
 
 /**
+ * Serve a course's whole quiz pool (`content.getCourseQuizQuestions`, the
+ * exam of the diploma taken in the browser). Off unless
+ * `COURSE_QUIZ_POOL=true`.
+ */
+export const courseQuizPool: boolean = getenv('COURSE_QUIZ_POOL', false);
+
+/**
  * Real application domain (without trailing slash)
  */
 export const domainUrl = getenv('DOMAIN_URL', 'http://localhost:8181');

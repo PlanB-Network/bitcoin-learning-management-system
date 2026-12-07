@@ -2,6 +2,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { useContext, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useCourseFeatureData } from '#src/features/use-course-feature-data.ts';
 import { AppContext } from '#src/providers/context.tsx';
 import { CourseContext } from '#src/providers/courseContext.tsx';
 import { trpc } from '#src/utils/trpc.ts';
@@ -25,6 +26,9 @@ function CourseLayout() {
       { staleTime: 300_000, placeholderData: keepPreviousData },
     ),
   );
+
+  // Data for the feature tabs, passed down in CourseContext
+  const featureData = useCourseFeatureData(course?.id, course?.language);
 
   const { data: courseProgress } = useQuery(
     trpc.user.courses.getProgress.queryOptions(
@@ -56,7 +60,7 @@ function CourseLayout() {
 
   return (
     <CourseContext.Provider
-      value={{ course, courseProgress, isLoggedIn, isCoursePaid }}
+      value={{ course, courseProgress, isLoggedIn, isCoursePaid, featureData }}
     >
       <Outlet />
     </CourseContext.Provider>

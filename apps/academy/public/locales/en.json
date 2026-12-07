@@ -32,6 +32,12 @@
     "myTeacherProfile": "My teacher profile",
     "profile": "Profile"
   },
+  "features": {
+    "simulator": {
+      "newTab": "New tab",
+      "open": "Open the simulator"
+    }
+  },
   "auth": {
     "accountCreated": "Your account has been created, {{userName}}!",
     "alreadyHaveAccount": "Already have an account?",

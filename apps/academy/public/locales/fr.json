@@ -27,6 +27,12 @@
     "physical": "En personne",
     "replay": "Rediffusion"
   },
+  "features": {
+    "simulator": {
+      "newTab": "Nouvel onglet",
+      "open": "Ouvrir le simulateur"
+    }
+  },
   "auth": {
     "accountCreated": "Votre compte a été créé, {{userName}} !",
     "alreadyHaveAccount": "Vous avez déjà un compte ?",

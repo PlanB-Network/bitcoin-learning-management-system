@@ -48,6 +48,7 @@ export interface EnvConfig {
   swissBitcoinPay: SwissBitcoinPayConfig;
   groq: GroqConfig;
   protectSyncRoute: boolean;
+  courseQuizPool: boolean; // content.getCourseQuizQuestions served
 }
 
 export interface OpenTimestampsConfig {

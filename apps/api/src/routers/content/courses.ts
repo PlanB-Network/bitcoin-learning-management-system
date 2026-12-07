@@ -1,9 +1,11 @@
+import { computeSyncDirectory } from '@blms/github';
 import {
   basicCourseSchema,
   courseAssignmentSchema,
   courseChapterResponseSchema,
   courseResponseSchema,
   courseReviewsExtendedSchema,
+  courseSourcesSchema,
   joinedCourseChapterSchema,
   joinedCourseSchema,
   joinedQuizQuestionSchema,
@@ -20,6 +22,8 @@ import {
   createGetCourseChapterQuizQuestions,
   createGetCourseChapterQuizQuestionsCount,
   createGetCourseChapters,
+  createGetCourseQuizQuestions,
+  createGetCourseSources,
   createGetCourses,
   createGetCoursesBasic,
   createGetProfessorCourses,
@@ -32,6 +36,7 @@ import type {
   CourseChapterResponse,
   CourseResponse,
   CourseReviewsExtended,
+  CourseSources,
   JoinedCourse,
   JoinedCourseChapter,
   JoinedQuizQuestion,
@@ -188,6 +193,40 @@ const getCourseChapterQuizQuestionsCountProcedure = publicProcedure
     });
   });
 
+// A course's whole quiz pool, for the diploma taken in the browser
+// (graded client-side, unverified by design). Same data and exposure as the
+// public per-chapter `getCourseChapterQuizQuestions` (answers included), for
+// every chapter at once; served only when `courseQuizPool` is on
+// (`COURSE_QUIZ_POOL`), otherwise NOT_FOUND.
+const getCourseQuizQuestionsProcedure = publicProcedure
+  .input(
+    z.object({
+      courseId: z.guid(),
+      language: z.string().regex(/^[a-z]{2,3}(-[a-zA-Z]{2,4})?$/),
+    }),
+  )
+  .output<Parser<JoinedQuizQuestion[]>>(joinedQuizQuestionSchema.array())
+  .query(({ ctx, input }) => {
+    if (!ctx.dependencies.config.courseQuizPool) {
+      throw new TRPCError({ code: 'NOT_FOUND' });
+    }
+    return createGetCourseQuizQuestions(ctx.dependencies)(input);
+  });
+
+// The verified facts of a course (courses/<index>/sources/sources.yml in
+// the content clone), public and read-only, for the sources course tab.
+// Null when the course has no readable file; the service validates the shape.
+const getCourseSourcesProcedure = publicProcedure
+  .input(z.object({ courseId: z.guid() }))
+  .output<Parser<CourseSources | null>>(courseSourcesSchema.nullable())
+  .query(({ ctx, input }) => {
+    const { syncPath, publicRepositoryUrl } = ctx.dependencies.config.sync;
+    return createGetCourseSources(
+      ctx.dependencies,
+      computeSyncDirectory(syncPath, publicRepositoryUrl),
+    )(input);
+  });
+
 const getCourseAssignmentsProcedure = studentProcedure
   .input(
     z.object({
@@ -250,6 +289,8 @@ export const coursesRouter = createTRPCRouter({
   getCourseChapterQuizQuestionsCount:
     getCourseChapterQuizQuestionsCountProcedure,
   getCourseChapters: getCourseChaptersProcedure,
+  getCourseQuizQuestions: getCourseQuizQuestionsProcedure,
+  getCourseSources: getCourseSourcesProcedure,
   getCourses: getCoursesProcedure,
   getProfessorCourses: getProfessorCoursesProcedure,
   getPublicCourseReviews: getPublicCourseReviewsProcedure,

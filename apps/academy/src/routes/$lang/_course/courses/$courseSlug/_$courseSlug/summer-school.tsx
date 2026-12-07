@@ -60,7 +60,8 @@ function SummerSchool() {
   const params = Route.useParams();
 
   const { conversionRate } = useContext(ConversionRateContext);
-  const { course, courseProgress, isLoggedIn } = useContext(CourseContext);
+  const { course, courseProgress, isLoggedIn, featureData } =
+    useContext(CourseContext);
 
   const courseId = params.courseSlug;
 
@@ -101,7 +102,7 @@ function SummerSchool() {
       title={t('words.ratings')}
       layoutSize="max"
       overTitleMobile={course ? course.name : undefined}
-      {...courseNavbar(course, courseProgress?.[0])}
+      {...courseNavbar(course, courseProgress?.[0], featureData)}
     >
       <div className="flex flex-col gap-4 md:gap-8 w-full max-w-[1000px]">
         <section className="flex flex-col md:mt-8 w-full gap-4 md:gap-8">

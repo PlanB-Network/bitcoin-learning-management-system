@@ -12,6 +12,7 @@ export {
   createGetPublicCourseReviews,
   createGetTeacherCourseReviews,
 } from './get-course-reviews.js';
+export { createGetCourseSources } from './get-course-sources.js';
 export {
   createGetCourses,
   createGetCoursesIds,

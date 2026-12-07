@@ -1,4 +1,5 @@
 import { NotificationType } from '@blms/constants';
+import { formatNameForURL } from '@blms/shared';
 import type { ScheduledCourseAnnouncement } from '@blms/types';
 import {
   cn,
@@ -10,12 +11,13 @@ import {
   TooltipTrigger,
 } from '@blms/ui';
 import { useQuery } from '@tanstack/react-query';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Navigate } from '@tanstack/react-router';
 import { useContext, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { IoMdClose } from 'react-icons/io';
 import { TbCalendarDown } from 'react-icons/tb';
 
+import { academy } from '#src/brands/academy.ts';
 import {
   CalendarDownloadModal,
   type CalenderEventType,
@@ -45,7 +47,7 @@ export const Route = createFileRoute(
 function Overview() {
   const { t, i18n } = useTranslation();
 
-  const { course, courseProgress } = useContext(CourseContext);
+  const { course, courseProgress, featureData } = useContext(CourseContext);
   const { user } = useContext(AppContext);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -100,12 +102,22 @@ function Overview() {
     });
   };
 
+  // The overview is the presentation page (`courseTabs.overviewHome`)
+  if (academy.features.courseTabs.overviewHome && course) {
+    return (
+      <Navigate
+        replace
+        to={`/courses/${formatNameForURL(course.name)}-${course.id}`}
+      />
+    );
+  }
+
   return (
     <PageLayout
       title={t('words.overview')}
       layoutSize="wide"
       overTitleMobile={course ? course.name : undefined}
-      {...courseNavbar(course, courseProgress?.[0])}
+      {...courseNavbar(course, courseProgress?.[0], featureData)}
     >
       {course && (
         <div className="flex flex-col w-full">

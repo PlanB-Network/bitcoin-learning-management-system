@@ -41,7 +41,7 @@ function SingleTrialExam() {
   const { t } = useTranslation();
   const params = Route.useParams();
 
-  const { course, courseProgress } = useContext(CourseContext);
+  const { course, courseProgress, featureData } = useContext(CourseContext);
 
   const courseId = params.courseSlug;
 
@@ -128,7 +128,7 @@ function SingleTrialExam() {
       title={t('courses.exam.scoreAndDiploma')}
       layoutSize="max"
       overTitleMobile={course ? course.name : undefined}
-      {...courseNavbar(course, currentCourseProgress)}
+      {...courseNavbar(course, currentCourseProgress, featureData)}
     >
       {course && (
         <section className="flex flex-col w-full max-w-[1000px] gap-6">

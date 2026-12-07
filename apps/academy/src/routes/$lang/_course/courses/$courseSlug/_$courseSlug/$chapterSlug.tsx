@@ -25,6 +25,7 @@ import { AuthModal } from '#src/components/AuthModals/auth-modal.tsx';
 import { AuthModalState } from '#src/components/AuthModals/props.ts';
 import { MentorChat } from '#src/components/mentor-chat.tsx';
 import { PageLayout } from '#src/components/page-layout.tsx';
+import { FeatureToolSlot } from '#src/features/hooks.tsx';
 import { useDisclosure } from '#src/hooks/use-disclosure.ts';
 import { useGreater } from '#src/hooks/use-greater.js';
 import { useAuthModal } from '#src/providers/auth.tsx';
@@ -400,7 +401,7 @@ function CourseChapter() {
 
   const { openAuthModal: openAuthModalContext } = useAuthModal();
 
-  const { course, courseProgress, isLoggedIn, isCoursePaid } =
+  const { course, courseProgress, isLoggedIn, isCoursePaid, featureData } =
     useContext(CourseContext);
 
   // Early access check: if course requires payment and user doesn't have access,
@@ -593,7 +594,7 @@ function CourseChapter() {
       layoutSize="wide"
       title={`${course?.name || ''} - ${chapter?.title || ''}`}
       hideTitle
-      {...courseNavbar(course, courseProgress?.[0])}
+      {...courseNavbar(course, courseProgress?.[0], featureData)}
       actionButtons={
         !isLoggedIn && chapter
           ? [
@@ -833,6 +834,8 @@ function CourseChapter() {
                           currentChapter={chapter}
                         />
                       )}
+                      {/* Tools of the registered features */}
+                      <FeatureToolSlot chapter={chapter} />
                     </div>
                   )}
               </div>

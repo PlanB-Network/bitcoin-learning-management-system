@@ -1,10 +1,16 @@
 import { TeachingFormat } from '@blms/constants';
+import { formatNameForURL } from '@blms/shared';
 import type { CourseProgressExtended, CourseResponse } from '@blms/types';
 import type { Tab } from '#src/components/ui/secondary-navbar.tsx';
+import { brandTabOrder } from '#src/features/course-tabs.ts';
+import { getFeatureTabs } from '#src/features/registry.ts';
+import type { CourseFeatureData } from '#src/features/types.ts';
+import i18n from '#src/utils/i18n.ts';
 
 export const getTabs = (
   course: CourseResponse,
   courseProgress: CourseProgressExtended | undefined,
+  featureData?: CourseFeatureData,
 ): Tab[] => {
   if (!course) return [];
 
@@ -96,5 +102,16 @@ export const getTabs = (
     });
   }
 
-  return tabs;
+  // Feature tabs, some named in the course language
+  tabs.push(
+    ...getFeatureTabs(course, undefined, featureData, (key, lng) =>
+      i18n.getFixedT(lng)(key),
+    ),
+  );
+
+  // The academy's tab order (`courseTabs`).
+  return brandTabOrder(
+    tabs,
+    `/courses/${formatNameForURL(course.name)}-${courseId}`,
+  );
 };

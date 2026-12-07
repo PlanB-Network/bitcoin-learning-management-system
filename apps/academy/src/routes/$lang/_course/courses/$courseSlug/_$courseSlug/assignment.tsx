@@ -84,7 +84,7 @@ function Assignment() {
   const params = Route.useParams();
   const { courses } = useContext(AppContext);
 
-  const { course } = useContext(CourseContext);
+  const { course, featureData } = useContext(CourseContext);
 
   const courseId = params.courseSlug;
 
@@ -363,7 +363,7 @@ function Assignment() {
       title={t('dashboard.course.assignment')}
       layoutSize="max"
       overTitleMobile={course ? course.name : undefined}
-      {...courseNavbar(course, courseProgress)}
+      {...courseNavbar(course, courseProgress, featureData)}
     >
       <section className="flex flex-col w-full max-w-[1000px] gap-4 md:gap-8">
         {!hasSubmittedWork && (
