@@ -36,6 +36,8 @@ interface Props {
     notificationAmount?: number;
   }[];
   backLink?: { text: string; href: string };
+  /** A second tab bar under `tabs`, in the fixed header (tutorial subcategories). */
+  subNav?: ReactNode;
   actionButtons?:
     | {
         text: string;
@@ -48,6 +50,13 @@ interface Props {
   icon?: IconType | ReactNode;
   showBecomeTeacherButton?: boolean;
 }
+
+/**
+ * Height in px of one bar of the fixed header (the tabs, a back
+ * link, the `subNav`), below `lg` and from `lg` up. Exported for content
+ * that sits under the header (the tutorial table of contents).
+ */
+export const HEADER_BAR_HEIGHT = { mobile: 37, desktop: 48 } as const;
 
 export const PageLayout = ({
   navbarTitle,
@@ -62,6 +71,7 @@ export const PageLayout = ({
   className,
   tabs = [],
   backLink,
+  subNav,
   actionButtons = [],
   layoutSize = 'max',
   icon: Icon,
@@ -77,7 +87,11 @@ export const PageLayout = ({
     max: 'max-w-[1644px]',
   };
 
-  const navbarHeight = tabs.length > 0 || backLink ? (isMobile ? 37 : 48) : 0;
+  const barHeight = isMobile
+    ? HEADER_BAR_HEIGHT.mobile
+    : HEADER_BAR_HEIGHT.desktop;
+  const navbarHeight =
+    (tabs.length > 0 || backLink ? barHeight : 0) + (subNav ? barHeight : 0);
 
   const ActionButtons = () => (
     <div className="flex items-center gap-1">
@@ -158,6 +172,11 @@ export const PageLayout = ({
           style={{ willChange: 'left, right' }}
         >
           {tabs.length > 0 && <SecondaryNavbar tabs={tabs} />}
+          {subNav && (
+            <div className="w-full" style={{ height: barHeight }}>
+              {subNav}
+            </div>
+          )}
 
           {backLink && (
             <div className="flex w-full items-center justify-between pr-4 md:pr-6">

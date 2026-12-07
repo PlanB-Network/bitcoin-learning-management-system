@@ -9,12 +9,14 @@ import { TbCalendarCheck, TbCheck } from 'react-icons/tb';
 import { z } from 'zod';
 import ThumbDown from '#src/assets/icons/thumb_down.svg';
 import ThumbUp from '#src/assets/icons/thumb_up.svg';
+import { academy } from '#src/brands/academy.ts';
 import { AuthModal } from '#src/components/AuthModals/auth-modal.js';
 import { AuthModalState } from '#src/components/AuthModals/props.js';
 import { AuthorCard } from '#src/components/author-card.tsx';
 import { PageLayout } from '#src/components/page-layout.tsx';
 import { professorHasTipsAvailable } from '#src/components/professor-card.tsx';
 import { ProofreadingDesktop } from '#src/components/proofreading-progress.js';
+import { TutorialSubcategoryBar } from '#src/features/tutorial-nav/tutorial-subcategory-bar.tsx';
 import { useDisclosure } from '#src/hooks/use-disclosure.js';
 import { useNavigateMisc } from '#src/hooks/use-navigate-misc.ts';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
@@ -26,6 +28,7 @@ import { cdnUrl, resourceImgUrl } from '#src/utils/index.ts';
 import { trpc } from '#src/utils/trpc.js';
 import { TutorialLikes } from '../-components/tutorial-likes.tsx';
 import TutorialWithTOC from '../-components/tutorial-toc.tsx';
+import { getTutorialsTabs } from '../index.tsx';
 
 export const Route = createFileRoute(
   '/$lang/tutorials/$category/$subcategory/$tutorialSlug',
@@ -459,13 +462,29 @@ function TutorialDetails() {
     );
   };
 
+  const tabsNav = academy.features.tutorialNav === 'tabs';
+
   return (
     <PageLayout
       layoutSize="wide"
-      backLink={{
-        text: `${t(`tutorials.${params.category}.title`)}`,
-        href: `/tutorials/${params.category}#${params.subcategory}`,
-      }}
+      backLink={
+        tabsNav
+          ? undefined
+          : {
+              text: `${t(`tutorials.${params.category}.title`)}`,
+              href: `/tutorials/${params.category}#${params.subcategory}`,
+            }
+      }
+      tabs={tabsNav ? getTutorialsTabs(t) : undefined}
+      subNav={
+        tabsNav ? (
+          <TutorialSubcategoryBar
+            lang={params.lang}
+            category={params.category}
+            subcategory={params.subcategory}
+          />
+        ) : undefined
+      }
       title={tutorial?.title ?? undefined}
       hideTitle
     >

@@ -10,13 +10,20 @@ import {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TbNotebook } from 'react-icons/tb';
+import { academy } from '#src/brands/academy.ts';
+import { HEADER_BAR_HEIGHT } from '#src/components/page-layout.tsx';
 import { buildTutorialTocFromMarkdown, makeAnchorKey } from '../-utils/toc.ts';
 
 const TutorialsMarkdownBody = lazy(
   () => import('#src/components/Markdown/tutorials-markdown-body.js'),
 );
 
-const SCROLL_OFFSET = 140;
+// The second bar of the tutorials (`tutorialNav: 'tabs'`) lowers
+// the header by one bar; the TOC only shows from `xl` (`max-xl:hidden`),
+// where the bar has its desktop height.
+const SUB_NAV =
+  academy.features.tutorialNav === 'tabs' ? HEADER_BAR_HEIGHT.desktop : 0;
+const SCROLL_OFFSET = 140 + SUB_NAV;
 
 export default function TutorialWithTOC({
   rawContent,
@@ -213,7 +220,8 @@ export default function TutorialWithTOC({
   );
 
   const maxHeightStyle = {
-    maxHeight: 'calc(100vh - 160px)',
+    maxHeight: `calc(100vh - ${160 + SUB_NAV}px)`,
+    ...(isFixed && !isAtBottom ? { top: 128 + SUB_NAV } : {}), // below the second bar
   };
 
   return (

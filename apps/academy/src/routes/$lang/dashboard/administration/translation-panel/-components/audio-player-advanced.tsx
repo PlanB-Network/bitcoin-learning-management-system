@@ -342,7 +342,10 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
       {/* Audio Player Container */}
       <div
         className="rounded-lg p-4 w-full"
-        style={{ backgroundColor: '#FDF1E8', border: '1px solid #FF5C00' }}
+        style={{
+          backgroundColor: '#FDF1E8',
+          border: '1px solid var(--color-orange-500)',
+        }}
       >
         {/* Controls */}
         <div className="flex items-center gap-4 mb-3">

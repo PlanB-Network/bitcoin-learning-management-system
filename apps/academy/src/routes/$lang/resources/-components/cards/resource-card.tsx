@@ -1,6 +1,9 @@
 import { cn, Flag, Image } from '@blms/ui';
 import { TbChevronRight } from 'react-icons/tb';
 
+import { BookCoverCard } from '#src/features/covers/book-cover-card.tsx';
+import { usesBookCover } from '#src/features/covers/cover-style.ts';
+
 interface ResourceCardProps {
   imageSrc?: string | null;
   name: string;
@@ -11,6 +14,7 @@ interface ResourceCardProps {
 }
 
 export const ResourceCard = (props: ResourceCardProps) => {
+  if (usesBookCover(props.imageSrc)) return <BookCoverCard {...props} />;
   return (
     <div
       className={cn(

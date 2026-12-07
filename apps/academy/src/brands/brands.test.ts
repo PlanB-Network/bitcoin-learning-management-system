@@ -13,10 +13,13 @@ import { SELECTED_BRAND } from './selected.ts';
 const here = path.dirname(fileURLToPath(import.meta.url));
 
 describe('academy config: defaults', () => {
-  it('are Plan ₿ Academy: every section on', () => {
+  it('are Plan ₿ Academy: every section on, every added feature off', () => {
     for (const on of Object.values(DEFAULT_FEATURES.sections)) {
       assert.strictEqual(on, true);
     }
+    assert.strictEqual(DEFAULT_FEATURES.quoteStyle, 'planb');
+    assert.strictEqual(DEFAULT_FEATURES.coverStyle, 'square');
+    assert.strictEqual(DEFAULT_FEATURES.tutorialNav, 'back');
   });
 
   it('fill in whatever a config leaves out, section by section', () => {
@@ -40,6 +43,7 @@ describe('academy config: defaults', () => {
       [{ features: { book: true } }, /unknown feature "book"/],
       [{ features: { sections: { lab: false } } }, /unknown section "lab"/],
       [{ identity: { logos: {} } }, /unknown identity key "logos"/],
+      [{ identity: { accent: 'blue' } }, /accent "blue" is not a #rrggbb/],
       [{ colors: {} }, /unknown key "colors"/],
     ] as const) {
       assert.throws(

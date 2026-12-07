@@ -12,7 +12,7 @@ interface RatingChartProps {
 
 const chartConfig = {
   data: {
-    color: '#FF5C00',
+    color: 'var(--color-orange-500)',
   },
 } satisfies ChartConfig;
 

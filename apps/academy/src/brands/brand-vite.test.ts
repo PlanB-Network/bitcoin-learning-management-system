@@ -12,6 +12,7 @@ import {
   brandPlugin,
   brandSlot,
 } from '../../brand.vite.ts';
+import { accentCss } from './accent.ts';
 import { BRANDS, brandConfig } from './registry.ts';
 import type { Identity } from './schema.ts';
 
@@ -99,6 +100,15 @@ describe('brandPage', () => {
     assert.ok(out.includes('src="./src/brands/x/boot.svg"'));
     assert.ok(out.includes('alt="X"'));
     assert.ok(!out.includes('loading_pill') && !out.includes('/favicon.svg'));
+  });
+
+  it('recolours the orange scale with the accent, in the head', () => {
+    const out = brandPage(`${PAGE}</head>`, { accent: '#0055aa' }, 'x');
+    assert.ok(
+      out.includes(
+        `<style id="academy-accent">${accentCss('#0055aa')}</style>\n  </head>`,
+      ),
+    );
   });
 
   it('leaves the page as upstream wrote it when the brand sets nothing', () => {

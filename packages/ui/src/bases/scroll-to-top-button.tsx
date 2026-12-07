@@ -51,7 +51,7 @@ const ScrollToTopButton = () => {
         <div
           className="absolute inset-0 z-10 scale-[1.15] rounded-full"
           style={{
-            background: `conic-gradient(#FF5C00 0% ${scrollPercentage}%, transparent ${scrollPercentage}% 100%)`,
+            background: `conic-gradient(var(--color-orange-500) 0% ${scrollPercentage}%, transparent ${scrollPercentage}% 100%)`,
           }}
         />
 

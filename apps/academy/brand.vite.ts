@@ -1,6 +1,7 @@
 import path from 'node:path';
 import type { Plugin } from 'vite';
 
+import { accentCss } from './src/brands/accent.ts';
 import { brandConfig, selectBrandId } from './src/brands/registry.ts';
 import type { BrandConfig, Identity } from './src/brands/schema.ts';
 
@@ -94,9 +95,10 @@ const BOOT_MARK = /<img\b[^>]*\bdata-loading-mark="boot"[^>]*>/;
 const TAB_ICON = /<link\b[^>]*\brel="icon"[^>]*>/;
 
 /**
- * The page with the academy's static title, tab icon and boot mark (Vite then
- * bundles the files like any asset of `index.html`). Throws if the page lacks
- * a tag the academy sets: a build never ships the upstream one silently.
+ * The page with the academy's static title, tab icon, boot mark and accent
+ * colour (Vite then bundles the files like any asset of `index.html`).
+ * Throws if the page lacks a tag the academy sets: a build never ships the
+ * upstream one silently.
  */
 export const brandPage = (
   html: string,
@@ -135,6 +137,14 @@ export const brandPage = (
       tag
         .replace(/\bsrc="[^"]*"/, `src="${src}"`)
         .replace(/\balt="[^"]*"/, `alt="${options.siteName ?? 'Loading'}"`),
+    );
+  }
+  if (options.accent) {
+    const css = accentCss(options.accent);
+    out = swap(
+      out,
+      /<\/head>/,
+      (end) => `<style id="academy-accent">${css}</style>\n  ${end}`,
     );
   }
   return out;

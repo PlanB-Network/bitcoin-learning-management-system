@@ -13,7 +13,7 @@ One code base, several academies. Each academy is a folder here: `<id>/config.ts
 
 ## A config
 
-- `identity`: site name, logo (light and dark), favicon, loading marks, progress marker, dialog corner, book
+- `identity`: site name, accent colour (`#rrggbb`, in place of Plan ₿'s orange: `accent.ts`), logo (light and dark), favicon, loading marks, progress marker, dialog corner, book
   cover colours and mark. Files are named relative to the academy's folder. A slot left out keeps Plan ₿
   Academy's value (`packages/ui/src/brand/planb.ts`).
 - `features`: what the academy does, e.g. Plan ₿ sections on/off (`sections`). Every option is documented in `schema.ts`; every default is Plan ₿
@@ -30,7 +30,7 @@ known academies.
 ## How the config reaches the screen
 
 - **Identity**: `brand.vite.ts` builds the `brand` module of `@blms/ui` from `identity` (the academy's files
-  where it sets a slot, `planb.ts` elsewhere) and writes the title, tab icon and boot mark into `index.html`.
+  where it sets a slot, `planb.ts` elsewhere) and writes the title, tab icon, boot mark and accent colour into `index.html`.
   Pages draw it only through `@blms/ui`: `BrandLogo`, `ProgressMarker`, `Loader` / `InlineLoader` /
   `BootLoader`, the dialogs, and `brand.*` (from `@blms/ui`) for plain HTML and the site name.
 - **Features**: code reads `academy.features.*` from `#src/brands/academy.ts`. Helpers that hold a rule take the

@@ -38,8 +38,8 @@ export const customEventGetter = (event: CalendarEvent) => {
     case 'course': {
       return {
         style: {
-          backgroundColor: '#FFEEE5',
-          color: '#FF5C00',
+          backgroundColor: 'var(--color-orange-50)',
+          color: 'var(--color-orange-500)',
         },
       };
     }

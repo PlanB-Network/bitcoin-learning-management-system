@@ -30,7 +30,7 @@ function DashboardCalendar() {
 
   const calendarEventType: CalenderEventType[] = ['class', 'event', 'history'];
 
-  const courseColor = ['#FF5C00', '#0A69DA', '#EAE4E1'];
+  const courseColor = ['var(--color-orange-500)', '#0A69DA', '#EAE4E1'];
 
   const [filter, setFilter] = useState<CalenderEventType[]>([
     'class',

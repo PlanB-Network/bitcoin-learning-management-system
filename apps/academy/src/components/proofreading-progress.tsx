@@ -261,7 +261,7 @@ export const ProofreadingDesktop = ({
                 ? 'bg-white/15 text-neutral-200'
                 : contributorsLength > 2
                   ? 'bg-green-100 text-green-600'
-                  : 'bg-[#ff5c00]/15 text-orange-600',
+                  : 'bg-orange-500/15 text-orange-600',
             )}
           >
             {contributorsLength}/3

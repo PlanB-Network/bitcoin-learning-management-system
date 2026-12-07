@@ -9,6 +9,8 @@
  * it as is.
  */
 
+import { isAccent } from './accent.ts';
+
 /**
  * The visual identity. Files are named relative to the academy's folder
  * (`brands/<id>/`). A slot left out keeps Plan ₿ Academy's value, from
@@ -19,6 +21,11 @@
 export interface Identity {
   /** Tab title, footer, meta tags. */
   siteName?: string;
+  /**
+   * The academy's main colour, `#rrggbb`, in place of Plan ₿'s orange: every
+   * orange shade of the UI is derived from it (`accent.ts`).
+   */
+  accent?: string;
   /** Horizontal logo, for light (`black`) and dark (`white`) backgrounds. */
   logo?: { black: string; white: string };
   /** Tab icon, in production and on testnet. */
@@ -79,6 +86,23 @@ export interface Sections {
 export interface Features {
   /** Plan ₿ Academy sections, all on by default. */
   sections: Sections;
+  /**
+   * Markdown quotes. `'planb'`: centred between big quote marks. `'book'`:
+   * the course book's quote, an accent bar, a light tint, italic.
+   */
+  quoteStyle: 'planb' | 'book';
+  /**
+   * Book and film covers on resource cards. `'square'`: fitted in a framed
+   * square, title on hover. `'book'`: the cover in its own shape, title and
+   * author under it.
+   */
+  coverStyle: 'square' | 'book';
+  /**
+   * The top of a tutorial. `'back'`: a "‹ Category" back link. `'tabs'`:
+   * the tutorial category tabs and a second bar with the category's
+   * subcategories.
+   */
+  tutorialNav: 'back' | 'tabs';
 }
 
 /** What an academy's `config.ts` writes: only what differs from the defaults. */
@@ -109,6 +133,9 @@ export const DEFAULT_FEATURES: Features = {
     labs: true,
     about: true,
   },
+  quoteStyle: 'planb',
+  coverStyle: 'square',
+  tutorialNav: 'back',
 };
 
 /** Typed config of an academy (`export default defineBrand({ … })`). */
@@ -116,6 +143,7 @@ export const defineBrand = (input: BrandInput): BrandInput => input;
 
 const IDENTITY_KEYS: readonly (keyof Identity)[] = [
   'siteName',
+  'accent',
   'logo',
   'favicon',
   'loadingMark',
@@ -149,6 +177,10 @@ export const brandErrors = (
       Object.keys(DEFAULT_FEATURES.sections),
     ).map((key) => `unknown section "${key}"`),
   ];
+  const accent = input.identity?.accent;
+  if (accent !== undefined && !isAccent(accent)) {
+    errors.push(`accent "${accent}" is not a #rrggbb colour`);
+  }
   return errors;
 };
 
