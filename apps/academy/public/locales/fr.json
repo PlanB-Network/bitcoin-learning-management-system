@@ -28,6 +28,40 @@
     "replay": "Rediffusion"
   },
   "features": {
+    "book": {
+      "bookView": "Livre (pages à tourner)",
+      "document": {
+        "contributors": "Contributeurs",
+        "credits": "Crédits",
+        "discoverMore": "Découvrez d’autres cours sur",
+        "endOfCourse": "Fin du cours",
+        "instructor": "Formateur",
+        "leaveReview": "Votre avis compte beaucoup ! Laissez-nous un commentaire en ligne pour aider le prochain élève à se lancer.",
+        "license": "Licence",
+        "part": "Partie",
+        "proofreaders": "Relecteurs",
+        "seeMore": "Voir →",
+        "teacher": "Enseignant",
+        "thankYouCompleting": "Merci d’avoir suivi ce cours jusqu’au bout.",
+        "thankYouDedication": "Merci de votre engagement dans l’étude de Bitcoin.",
+        "thankYouInstructor": "Merci au formateur qui a choisi nos contenus pédagogiques libres et ouverts."
+      },
+      "download": "Télécharger le PDF",
+      "downloadShort": "PDF",
+      "empty": "Ce cours n’a pas encore de chapitre à lire.",
+      "failed": "Le livre n’a pas pu se préparer. Rechargez la page pour réessayer.",
+      "loading": "Le livre se prépare directement dans votre navigateur, en local",
+      "locked": "Le livre de ce cours s’ouvre avec l’accès au cours.",
+      "next": "Page suivante",
+      "preparing": "Préparation du PDF — la fenêtre d’enregistrement va s’ouvrir.",
+      "previous": "Page précédente",
+      "printHint": "Choisissez « Enregistrer au format PDF » dans la fenêtre d’impression.",
+      "scrollView": "Défilement",
+      "stageHtml": "Texte : chapitre {{done}} / {{total}}",
+      "stageImages": "Images {{done}} / {{total}}",
+      "stagePages": "Mise en page : {{pages}} pages",
+      "tab": "Livre"
+    },
     "simulator": {
       "newTab": "Nouvel onglet",
       "open": "Ouvrir le simulateur"

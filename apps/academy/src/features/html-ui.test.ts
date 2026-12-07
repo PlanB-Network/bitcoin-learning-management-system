@@ -14,7 +14,12 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const src = path.resolve(here, '..');
 
 /** Printable documents, relative to `apps/academy/src`, and why they may hold HTML. */
-const PRINTABLE_DOCUMENTS: Readonly<Record<string, string>> = {};
+const PRINTABLE_DOCUMENTS: Readonly<Record<string, string>> = {
+  // the book's A4 sheets, cut by the paginator, in a shadow root of their own
+  'features/book/book/sheets.ts': 'the book on screen',
+  // the print window of the book: the same pages, one document
+  'features/book/book/print.ts': 'the book printed',
+};
 
 const FORBIDDEN =
   /\b(attachShadow|innerHTML|outerHTML|insertAdjacentHTML|dangerouslySetInnerHTML)\b/;

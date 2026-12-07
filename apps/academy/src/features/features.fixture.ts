@@ -16,4 +16,5 @@ export const ALL_ON: Features = {
   quoteStyle: 'book',
   coverStyle: 'book',
   tutorialNav: 'tabs',
+  book: true,
 };

@@ -118,6 +118,8 @@ export interface Features {
    * subcategories.
    */
   tutorialNav: 'back' | 'tabs';
+  /** The course book tab, made in the browser (`src/features/book/`). */
+  book: boolean;
   /**
    * Origins serving the simulator engine, e.g. `https://simulator.example`.
    * A mission link to one of them opens the simulator beside the course;
@@ -159,6 +161,7 @@ export const DEFAULT_FEATURES: Features = {
   quoteStyle: 'planb',
   coverStyle: 'square',
   tutorialNav: 'back',
+  book: false,
   simulatorOrigins: [],
 };
 

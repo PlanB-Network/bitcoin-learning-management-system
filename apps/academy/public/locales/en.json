@@ -33,6 +33,40 @@
     "profile": "Profile"
   },
   "features": {
+    "book": {
+      "bookView": "Book (turn the pages)",
+      "document": {
+        "contributors": "Contributors",
+        "credits": "Credits",
+        "discoverMore": "Discover more courses on",
+        "endOfCourse": "End of the course",
+        "instructor": "Instructor",
+        "leaveReview": "Your feedback means a lot! Drop us a comment online for the next student to start learning.",
+        "license": "License",
+        "part": "Part",
+        "proofreaders": "Proofreaders",
+        "seeMore": "See more →",
+        "teacher": "Teacher",
+        "thankYouCompleting": "Thank you for completing this course.",
+        "thankYouDedication": "Thank you for your dedication to Bitcoin study.",
+        "thankYouInstructor": "Thank you to the instructor who chose to use our free and open-source educational content."
+      },
+      "download": "Save as PDF",
+      "downloadShort": "PDF",
+      "empty": "This course has no chapter to read yet.",
+      "failed": "The book could not be prepared. Reload the page to try again.",
+      "loading": "Your book is being prepared right in your browser, locally",
+      "locked": "The book of this course opens with access to the course.",
+      "next": "Next page",
+      "preparing": "Preparing your PDF — the save dialog should appear shortly.",
+      "previous": "Previous page",
+      "printHint": "Choose « Save as PDF » in the print dialog to download your file.",
+      "scrollView": "Scroll",
+      "stageHtml": "Text: chapter {{done}} / {{total}}",
+      "stageImages": "Images {{done}} / {{total}}",
+      "stagePages": "Layout: {{pages}} pages",
+      "tab": "Book"
+    },
     "simulator": {
       "newTab": "New tab",
       "open": "Open the simulator"

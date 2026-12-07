@@ -2,6 +2,7 @@ import type { CourseChapterResponse, CourseResponse } from '@blms/types';
 import type { Tab } from '#src/components/ui/secondary-navbar.tsx';
 import { academy } from '../brands/academy.ts';
 import type { Features } from '../brands/schema.ts';
+import { bookFeature } from './book/book.ts';
 import { simulatorFeature } from './simulator/simulator.ts';
 import type { CourseFeatureData, Feature, LinkParams } from './types.ts';
 
@@ -16,7 +17,10 @@ import type { CourseFeatureData, Feature, LinkParams } from './types.ts';
  */
 export const featureList = (
   features: Features = academy.features,
-): readonly Feature[] => [simulatorFeature(features.simulatorOrigins)];
+): readonly Feature[] => [
+  simulatorFeature(features.simulatorOrigins),
+  bookFeature(features),
+];
 
 /** The features of the academy this app is. */
 export const FEATURES: readonly Feature[] = featureList();

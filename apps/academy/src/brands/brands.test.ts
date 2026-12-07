@@ -24,6 +24,10 @@ describe('academy config: defaults', () => {
     assert.strictEqual(DEFAULT_FEATURES.quoteStyle, 'planb');
     assert.strictEqual(DEFAULT_FEATURES.coverStyle, 'square');
     assert.strictEqual(DEFAULT_FEATURES.tutorialNav, 'back');
+    const tabs = ['book'] as const;
+    for (const tab of tabs) {
+      assert.strictEqual(DEFAULT_FEATURES[tab], false, tab);
+    }
     assert.deepStrictEqual(DEFAULT_FEATURES.simulatorOrigins, []);
   });
 
@@ -47,7 +51,7 @@ describe('academy config: defaults', () => {
     for (const [input, message] of [
       [{ features: { simulatorOrigins: ['ftp://x'] } }, /not an origin/],
       [{ features: { simulatorOrigins: ['https://x/a'] } }, /not an origin/],
-      [{ features: { book: true } }, /unknown feature "book"/],
+      [{ features: { aiAgent: true } }, /unknown feature "aiAgent"/],
       [{ features: { sections: { lab: false } } }, /unknown section "lab"/],
       [{ identity: { logos: {} } }, /unknown identity key "logos"/],
       [{ identity: { accent: 'blue' } }, /accent "blue" is not a #rrggbb/],
