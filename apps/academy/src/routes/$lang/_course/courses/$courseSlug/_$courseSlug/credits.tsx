@@ -9,8 +9,7 @@ import { PageLayout } from '#src/components/page-layout.tsx';
 import { ProofreadingDesktop } from '#src/components/proofreading-progress.tsx';
 import { CourseContext } from '#src/providers/courseContext.tsx';
 import { trpc } from '#src/utils/trpc.ts';
-import { CourseTitle } from '../-components/course-title.tsx';
-import { getTabs } from '../-utils/get-tabs.tsx';
+import { courseNavbar } from '../-utils/course-navbar.tsx';
 
 export const Route = createFileRoute(
   '/$lang/_course/courses/$courseSlug/_$courseSlug/credits',
@@ -28,8 +27,7 @@ function Credits() {
       title={t('words.credits')}
       layoutSize="base"
       overTitleMobile={course ? course.name : undefined}
-      navbarTitle={course ? <CourseTitle course={course} /> : undefined}
-      tabs={course ? getTabs(course, courseProgress?.[0]) : []}
+      {...courseNavbar(course, courseProgress?.[0])}
     >
       {course && (
         <div className="flex flex-col w-full gap-8 md:gap-14">

@@ -45,8 +45,7 @@ import { ConversionRateContext } from '#src/providers/conversionRateContext.tsx'
 import { CourseContext } from '#src/providers/courseContext.tsx';
 import { fixEmbedUrl } from '#src/utils/misc.ts';
 import { trpc } from '#src/utils/trpc.ts';
-import { CourseTitle } from '../-components/course-title.tsx';
-import { getTabs } from '../-utils/get-tabs.tsx';
+import { courseNavbar } from '../-utils/course-navbar.tsx';
 import { SummerSchoolWithdrawButton } from './-components/summer-school-withdraw-button.tsx';
 import { SectionTitle } from './credits.tsx';
 
@@ -102,8 +101,7 @@ function SummerSchool() {
       title={t('words.ratings')}
       layoutSize="max"
       overTitleMobile={course ? course.name : undefined}
-      navbarTitle={course ? <CourseTitle course={course} /> : undefined}
-      tabs={course ? getTabs(course, courseProgress?.[0]) : []}
+      {...courseNavbar(course, courseProgress?.[0])}
     >
       <div className="flex flex-col gap-4 md:gap-8 w-full max-w-[1000px]">
         <section className="flex flex-col md:mt-8 w-full gap-4 md:gap-8">

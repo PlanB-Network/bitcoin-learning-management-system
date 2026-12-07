@@ -39,6 +39,8 @@ export * from './bases/textarea.tsx';
 export * from './bases/toast.tsx';
 export * from './bases/toggle.tsx';
 export * from './bases/tooltip.tsx';
+export * from './brand/brand.ts';
+export * from './brand/brand-components.tsx';
 export * from './composites/Cards/horizontal-card.tsx';
 export * from './composites/Cards/vertical-card.tsx';
 export * from './composites/Chart/radial-gauge.tsx';

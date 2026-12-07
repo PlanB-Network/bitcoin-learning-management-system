@@ -1,11 +1,9 @@
 import type { CheckoutData, JoinedEvent } from '@blms/types';
-import { Button } from '@blms/ui';
+import { BrandLogo, Button, InlineLoader } from '@blms/ui';
 import { useMutation } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useContext } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { FiLoader } from 'react-icons/fi';
-import PlanBLogo from '#src/assets/logo/pba-horizontal-black.svg?react';
 import { PaymentRow } from '#src/components/payment-row.js';
 import { AppContext } from '#src/providers/context.js';
 import { formatDate } from '#src/utils/date.js';
@@ -35,7 +33,7 @@ export const ModalPaymentSuccess = ({
   return (
     <>
       <div className="items-center justify-center w-full max-w-96 lg:w-96 flex flex-col gap-6 max-lg:pb-6 max-lg:pt-8 mt-auto">
-        <PlanBLogo className="w-60 h-auto" />
+        <BrandLogo className="w-60 h-auto" />
         <div className="items-center justify-center flex flex-col gap-6">
           <div className="flex flex-col text-orange-500 text-sm lg:text-xl font-medium leading-relaxed lg:tracking-015px">
             <span className="text-base text-center">
@@ -87,7 +85,7 @@ export const ModalPaymentSuccess = ({
             {t('events.payment.back_events')}
             {isPending ? (
               <span className="ml-3">
-                <FiLoader />
+                <InlineLoader />
               </span>
             ) : null}
           </Button>

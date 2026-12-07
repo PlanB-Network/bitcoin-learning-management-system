@@ -1,3 +1,4 @@
+import { InlineLoader } from '@blms/ui';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getLanguageName } from '#src/utils/i18n.js';
@@ -141,7 +142,10 @@ export function ComparisonPngViewer({
         {loading ? (
           <div className="h-96 flex items-center justify-center bg-neutral-100">
             <div className="text-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-600 mx-auto mb-2" />
+              <InlineLoader
+                variant="orange"
+                className="block size-8 mx-auto mb-2"
+              />
               <p className="text-sm text-neutral-500">
                 {t('translate.loadingPresentation', {
                   defaultValue: 'Loading presentation...',

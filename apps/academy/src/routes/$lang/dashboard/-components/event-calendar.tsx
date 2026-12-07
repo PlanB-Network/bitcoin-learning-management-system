@@ -12,6 +12,7 @@ import type {
 } from 'react-big-calendar';
 import { Calendar, dateFnsLocalizer, Views } from 'react-big-calendar';
 import { useTranslation } from 'react-i18next';
+import { isSectionOn } from '#src/brands/sections.ts';
 import type { CalendarEvent } from '#src/components/Calendar/calendar-event.js';
 import { customEventGetter } from '#src/components/Calendar/custom-event-getter.js';
 import { CustomEventMonth } from '#src/components/Calendar/custom-event-month.js';
@@ -175,6 +176,7 @@ export const EventCalendar = ({ events }: { events: CalendarEvent[] }) => {
             break;
           }
           default: {
+            if (!isSectionOn('events')) break; // No event page
             navigate({
               params: { eventId: e.id },
               to: '/events/$eventId',

@@ -1,1 +1,3 @@
-export const SITE_NAME = 'Plan ₿ Academy';
+import { brand } from '@blms/ui';
+
+export const SITE_NAME = brand.siteName;

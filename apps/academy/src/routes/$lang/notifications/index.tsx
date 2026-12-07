@@ -11,6 +11,7 @@ import { BiBookBookmark } from 'react-icons/bi';
 import { LuCalendarDays, LuStar } from 'react-icons/lu';
 import { MdAccessAlarm } from 'react-icons/md';
 import { TbMailOpenedFilled, TbSpeakerphone } from 'react-icons/tb';
+import { isSectionOn } from '#src/brands/sections.ts';
 import { PageLayout } from '#src/components/page-layout.tsx';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
 import { AppContext } from '#src/providers/context.tsx';
@@ -590,7 +591,8 @@ export const getNotificationRedirect = (
     case NotificationType.Calendar48HoursOnlineEvent:
     case NotificationType.Calendar24HoursInPersonEvent:
     case NotificationType.Calendar5MinutesOnlineEvent:
-      return '/events/';
+      // No events page when the section is off
+      return isSectionOn('events') ? '/events/' : '/notifications';
     case NotificationType.Blog:
       return '/public-communication/';
     case NotificationType.Assignment:

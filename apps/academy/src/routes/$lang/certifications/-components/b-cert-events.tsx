@@ -2,6 +2,7 @@ import type { JoinedEvent } from '@blms/types';
 import { EmptyState } from '@blms/ui';
 import { useTranslation } from 'react-i18next';
 import { TbCertificateOff } from 'react-icons/tb';
+import { isSectionOn } from '#src/brands/sections.ts';
 import { EventCard } from '#src/routes/$lang/events/-components/event-card.tsx';
 
 interface BCertEventsProps {
@@ -10,7 +11,8 @@ interface BCertEventsProps {
 
 export const BCertEvents = ({ events }: BCertEventsProps) => {
   const { t } = useTranslation();
-  const sortedEvents = [...events].sort(
+  // Exam sessions are events, none to book when events are off
+  const sortedEvents = (isSectionOn('events') ? [...events] : []).sort(
     (a, b) => a.startDate.getTime() - b.startDate.getTime(),
   );
 

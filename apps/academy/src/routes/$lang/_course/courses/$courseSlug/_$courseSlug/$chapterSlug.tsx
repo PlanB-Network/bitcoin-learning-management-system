@@ -4,7 +4,7 @@ import type {
   FormattedProfessor,
   JoinedQuizQuestion,
 } from '@blms/types';
-import { Button, cn, Image, Loader } from '@blms/ui';
+import { Button, cn, Image, Loader, ProgressMarker } from '@blms/ui';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import {
@@ -21,7 +21,6 @@ import { FaArrowRightLong } from 'react-icons/fa6';
 import { IoIosArrowForward } from 'react-icons/io';
 import { TbCheck, TbChevronLeft, TbChevronRight } from 'react-icons/tb';
 import { z } from 'zod';
-import OrangePill from '#src/assets/icons/orange_pill_color.svg';
 import { AuthModal } from '#src/components/AuthModals/auth-modal.tsx';
 import { AuthModalState } from '#src/components/AuthModals/props.ts';
 import { MentorChat } from '#src/components/mentor-chat.tsx';
@@ -46,9 +45,8 @@ import QuizzCard, {
 import { CourseConclusion } from '../-components/course-conclusion/course-conclusion.tsx';
 import { CourseExamWorkflow } from '../-components/course-exam/course-exam-workflow.tsx';
 import { CourseReviewComponent } from '../-components/course-review-component.tsx';
-import { CourseTitle } from '../-components/course-title.tsx';
 import { SingleTrialExamWorkflow } from '../-components/single-trial-exam/single-trial-exam-workflow.tsx';
-import { getTabs } from '../-utils/get-tabs.tsx';
+import { courseNavbar } from '../-utils/course-navbar.tsx';
 
 export const Route = createFileRoute(
   '/$lang/_course/courses/$courseSlug/_$courseSlug/$chapterSlug',
@@ -234,12 +232,10 @@ const TimelineBig = ({
                         lastPart && lastChapter ? 'rounded-r-full' : '',
                       )}
                     />
-                    <img
-                      src={OrangePill}
+                    <ProgressMarker
                       className={compose(
                         'absolute inset-0 bottom-0 left-0 m-auto h-8 w-full',
                       )}
-                      alt="Progress pill"
                     />
                   </div>
                 );
@@ -597,8 +593,7 @@ function CourseChapter() {
       layoutSize="wide"
       title={`${course?.name || ''} - ${chapter?.title || ''}`}
       hideTitle
-      navbarTitle={course ? <CourseTitle course={course} /> : undefined}
-      tabs={course ? getTabs(course, courseProgress?.[0]) : []}
+      {...courseNavbar(course, courseProgress?.[0])}
       actionButtons={
         !isLoggedIn && chapter
           ? [

@@ -28,8 +28,7 @@ import { CourseContext } from '#src/providers/courseContext.tsx';
 import { EXAM_QUESTION_DURATION_SECONDS } from '#src/utils/courses.ts';
 import { formatDate, formatDateRange } from '#src/utils/date.ts';
 import { trpc } from '#src/utils/trpc.ts';
-import { CourseTitle } from '../-components/course-title.tsx';
-import { getTabs } from '../-utils/get-tabs.tsx';
+import { courseNavbar } from '../-utils/course-navbar.tsx';
 import { SectionTitle } from './credits.tsx';
 
 export const Route = createFileRoute(
@@ -129,8 +128,7 @@ function SingleTrialExam() {
       title={t('courses.exam.scoreAndDiploma')}
       layoutSize="max"
       overTitleMobile={course ? course.name : undefined}
-      navbarTitle={course ? <CourseTitle course={course} /> : undefined}
-      tabs={course ? getTabs(course, currentCourseProgress) : []}
+      {...courseNavbar(course, currentCourseProgress)}
     >
       {course && (
         <section className="flex flex-col w-full max-w-[1000px] gap-6">

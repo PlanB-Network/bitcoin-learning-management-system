@@ -33,8 +33,7 @@ import {
 } from '#src/routes/$lang/notifications/index.tsx';
 import { copyCalendarUrl, downloadIcs } from '#src/utils/calendar.ts';
 import { trpc } from '#src/utils/trpc.ts';
-import { CourseTitle } from '../-components/course-title.tsx';
-import { getTabs } from '../-utils/get-tabs.tsx';
+import { courseNavbar } from '../-utils/course-navbar.tsx';
 import { SectionTitle } from './credits.tsx';
 
 export const Route = createFileRoute(
@@ -106,8 +105,7 @@ function Overview() {
       title={t('words.overview')}
       layoutSize="wide"
       overTitleMobile={course ? course.name : undefined}
-      navbarTitle={course ? <CourseTitle course={course} /> : undefined}
-      tabs={course ? getTabs(course, courseProgress?.[0]) : []}
+      {...courseNavbar(course, courseProgress?.[0])}
     >
       {course && (
         <div className="flex flex-col w-full">

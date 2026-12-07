@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Progress } from '#src/bases/progress.js';
-import OrangePill from '../assets/orange_pill_color.svg';
 
 const meta: Meta<typeof Progress> = {
   argTypes: {
@@ -15,12 +14,6 @@ const meta: Meta<typeof Progress> = {
       table: {
         defaultValue: { summary: '15' },
         type: { summary: 'number' },
-      },
-    },
-    pillImage: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
       },
     },
     total: {
@@ -53,7 +46,6 @@ export const Default: Story = {
   args: {
     className: 'w-40',
     completed: 15,
-    pillImage: OrangePill,
     total: 20,
   },
   render: (args) => (
@@ -61,7 +53,6 @@ export const Default: Story = {
       <Progress
         total={args.total}
         completed={args.completed}
-        pillImage={args.pillImage}
         className={args.className}
       />
     </div>

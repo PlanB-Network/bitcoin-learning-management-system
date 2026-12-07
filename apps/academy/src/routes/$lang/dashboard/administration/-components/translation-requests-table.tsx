@@ -1,6 +1,7 @@
 import { AssignmentStatus } from '@blms/constants';
 import {
   Button,
+  brand,
   Loader,
   TableBody,
   TableCell,
@@ -12,7 +13,6 @@ import { useTranslation } from 'react-i18next';
 import { FaRegTrashAlt } from 'react-icons/fa';
 import { TbLayoutGrid, TbMessages } from 'react-icons/tb';
 // Import the correct logo asset
-import PlanBLogoBlack from '#src/assets/logo/pba-horizontal-black.svg';
 import { getLanguageName } from '#src/utils/i18n.ts';
 import { trpcClient } from '#src/utils/trpc.js';
 import {
@@ -477,8 +477,8 @@ export const TranslationRequestsTable = ({
             {/* Logo and content */}
             <div className="flex flex-col items-center">
               <img
-                src={PlanBLogoBlack}
-                alt="Plan B Network"
+                src={brand.logo.black}
+                alt={brand.siteName}
                 className="h-8 mb-6"
               />
 
@@ -568,8 +568,8 @@ export const TranslationRequestsTable = ({
             {/* Logo and content */}
             <div className="flex flex-col items-center">
               <img
-                src={PlanBLogoBlack}
-                alt="Plan B Network"
+                src={brand.logo.black}
+                alt={brand.siteName}
                 className="h-8 mb-6"
               />
 
@@ -691,8 +691,8 @@ export const TranslationRequestsTable = ({
             {/* Logo and content */}
             <div className="flex flex-col items-center">
               <img
-                src={PlanBLogoBlack}
-                alt="Plan B Network"
+                src={brand.logo.black}
+                alt={brand.siteName}
                 className="h-8 mb-6"
               />
 

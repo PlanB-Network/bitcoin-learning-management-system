@@ -1,4 +1,4 @@
-import PlanBLogoBlack from '#src/assets/logo/pba-horizontal-black.svg';
+import { brand } from '@blms/ui';
 
 interface CommonModalProps {
   isOpen: boolean;
@@ -40,7 +40,11 @@ export const CommonModal: React.FC<CommonModalProps> = ({
 
         {/* Logo and content */}
         <div className="flex flex-col items-center">
-          <img src={PlanBLogoBlack} alt="Plan B Network" className="h-8 mb-6" />
+          <img
+            src={brand.logo.black}
+            alt={brand.siteName}
+            className="h-8 mb-6"
+          />
 
           <h2 className="text-orange-500 text-lg font-medium mb-6 text-center">
             {title}

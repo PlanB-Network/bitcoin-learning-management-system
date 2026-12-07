@@ -1,6 +1,7 @@
 import { formatNameForURL } from '@blms/shared';
 import type { JoinedConference } from '@blms/types';
 import { useTranslation } from 'react-i18next';
+import { isSectionOn } from '#src/brands/sections.ts';
 
 import { ConferenceRow } from './conference-row.tsx';
 
@@ -10,6 +11,7 @@ interface ConferencesTableProps {
 
 export const ConferencesTable = ({ conferences }: ConferencesTableProps) => {
   const { t } = useTranslation();
+  if (!isSectionOn('conferences')) return null;
   return (
     <div className="overflow-x-auto text-black max-xl:hidden mt-8">
       <table className="min-w-full text-left table-fixed">

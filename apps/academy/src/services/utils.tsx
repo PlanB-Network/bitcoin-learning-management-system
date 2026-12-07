@@ -19,6 +19,7 @@ import miningSvg from '#src/assets/tutorials/mining.svg';
 import nodeSvg from '#src/assets/tutorials/node.svg';
 import privacySvg from '#src/assets/tutorials/privacy.svg';
 import walletSvg from '#src/assets/tutorials/wallet.svg';
+import { isSectionHidden } from '#src/brands/sections.ts';
 
 export const TUTORIALS_CATEGORIES = [
   {
@@ -76,7 +77,8 @@ export const TUTORIALS_CATEGORIES = [
   },
 ] as const;
 
-export const RESOURCES_CATEGORIES = [
+// All categories; RESOURCES_CATEGORIES below drops switched-off ones
+const ALL_RESOURCES_CATEGORIES = [
   {
     image: projectSvg,
     name: 'projects',
@@ -133,6 +135,11 @@ export const RESOURCES_CATEGORIES = [
     unreleased: false,
   },
 ] as const;
+
+// Categories of a section the brand turned off are not listed
+export const RESOURCES_CATEGORIES = ALL_RESOURCES_CATEGORIES.filter(
+  (category) => !isSectionHidden(`/resources/${category.name}`),
+);
 
 export const extractSubCategories = (
   tutorials: JoinedTutorialLight[],

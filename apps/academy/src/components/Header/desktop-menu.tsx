@@ -1,11 +1,10 @@
-import { cn } from '@blms/ui';
+import { BrandLogo, cn } from '@blms/ui';
 import { Link } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import {
   TbLayoutSidebar,
   TbLayoutSidebarLeftExpandFilled,
 } from 'react-icons/tb';
-import PlanBLogoBlack from '#src/assets/logo/pba-horizontal-black.svg?react';
 import { MetaElements } from './meta-elements.tsx';
 
 export interface DesktopMenuProps {
@@ -45,7 +44,7 @@ export const DesktopMenu = ({
           />
         )}
         <Link to="/">
-          <PlanBLogoBlack className="h-auto w-31" />
+          <BrandLogo className="h-auto w-31" />
         </Link>
       </div>
 

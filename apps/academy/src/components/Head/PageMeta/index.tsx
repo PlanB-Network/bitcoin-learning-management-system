@@ -1,5 +1,5 @@
+import { brand } from '@blms/ui';
 import { Helmet } from 'react-helmet-async';
-import faviconDev from '#src/assets/logo/favicon-dev.svg';
 import { SITE_NAME } from '#src/utils/meta.js';
 import {
   isDevelopmentEnvironment,
@@ -57,7 +57,7 @@ const PageMeta = ({
         <meta name="twitter:description" content={newDescription} />
       )}
       {isTestnetOrDevelopmentEnvironment() && (
-        <link rel="icon" type="image/svg+xml" href={faviconDev} />
+        <link rel="icon" type="image/svg+xml" href={brand.favicon.dev} />
       )}
     </Helmet>
   );

@@ -3,7 +3,6 @@ import type { CourseProgressExtended, JoinedCourse } from '@blms/types';
 import { ButtonWithArrow, cn, Image, Progress, TextTag } from '@blms/ui';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import OrangePill from '#src/assets/icons/orange_pill_color.svg';
 import { useGreater } from '#src/hooks/use-greater.ts';
 import { LANGUAGES_WITH_NATIVE_VERTICAL_SCRIPT } from '#src/utils/i18n.ts';
 import { assetUrl } from '#src/utils/index.ts';
@@ -167,7 +166,6 @@ export const CourseDashboardCard = ({
                   <Progress
                     total={progress.totalChapters}
                     completed={progress.completedChaptersCount}
-                    pillImage={OrangePill}
                   />
                 </div>
 

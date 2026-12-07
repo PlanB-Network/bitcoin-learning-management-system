@@ -1,16 +1,27 @@
+import { BrandLogo } from '@blms/ui';
 import { TanStackDevtools } from '@tanstack/react-devtools';
-import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
+import {
+  createRootRouteWithContext,
+  Outlet,
+  redirect,
+} from '@tanstack/react-router';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import type { i18n } from 'i18next';
+import { isSectionHidden } from '#src/brands/sections.ts';
 import { ErrorBoundary } from '#src/components/error-boundary.tsx';
 import { LANGUAGES } from '#src/utils/i18n.ts';
-import PlanBLogo from '../assets/logo/pba-horizontal-black.svg?react';
 import { router } from './-router.tsx';
 
 // Create a root route
 export const Route = createRootRouteWithContext<{
   i18n?: i18n;
 }>()({
+  // A section this brand does not use sends back to the home page
+  beforeLoad: ({ location }) => {
+    if (isSectionHidden(location.pathname)) {
+      throw redirect({ replace: true, to: '/' });
+    }
+  },
   component: () => (
     <>
       <ErrorBoundary>
@@ -38,7 +49,7 @@ export const Route = createRootRouteWithContext<{
     return (
       <div className="flex min-h-screen flex-col items-center justify-center p-4">
         <a href="/">
-          <PlanBLogo className="h-auto w-40 mb-6" />
+          <BrandLogo className="h-auto w-40 mb-6" />
         </a>
         <h2 className="text-3xl font-bold">Something went wrong.</h2>
         <p className="my-4 text-center">

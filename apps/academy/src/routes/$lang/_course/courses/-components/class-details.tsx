@@ -1,9 +1,9 @@
 import type { CourseChapterResponse, CourseResponse } from '@blms/types';
-import { BasicModal, Button, DialogClose } from '@blms/ui';
+import { BasicModal, Button, DialogClose, InlineLoader } from '@blms/ui';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useCallback, useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FiDownload, FiLoader } from 'react-icons/fi';
+import { FiDownload } from 'react-icons/fi';
 import {
   MdAccessTime,
   MdOutlineCalendarMonth,
@@ -199,7 +199,7 @@ export const ClassDetails = ({
                       {t('courses.chapter.detail.ticketDownload')}
                       {isPending ? (
                         <span className="ml-1">
-                          <FiLoader />
+                          <InlineLoader />
                         </span>
                       ) : (
                         <span className="ml-1">

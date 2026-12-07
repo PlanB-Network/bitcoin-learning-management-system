@@ -1,11 +1,17 @@
 import type { JoinedConference } from '@blms/types';
-import { Button, cn, EmptyState, Image, Loader } from '@blms/ui';
+import {
+  Button,
+  cn,
+  EmptyState,
+  Image,
+  Loader,
+  ProgressMarker,
+} from '@blms/ui';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TbCalendarOff, TbChevronRight } from 'react-icons/tb';
-import OrangePill from '#src/assets/icons/orange_pill_color.svg?react';
 import { PageLayout } from '#src/components/page-layout.tsx';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
 import { assetUrl, trpc } from '#src/utils/index.ts';
@@ -95,7 +101,7 @@ function Conferences() {
         </div>
         <div className="flex flex-col gap-1 sm:gap-4">
           <h3 className="title-small text-black flex items-center gap-1">
-            <OrangePill className="w-2 h-auto" />
+            <ProgressMarker className="w-2 h-auto" />
             {t('conferences.planBConferences')}
           </h3>
           <div className="flex flex-wrap gap-2.5 sm:gap-1 h-full">

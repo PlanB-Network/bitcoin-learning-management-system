@@ -1,13 +1,7 @@
-import { Button, cn } from '@blms/ui';
+import { Button, cn, InlineLoader } from '@blms/ui';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  BiCollapse,
-  BiExpand,
-  BiLoaderAlt,
-  BiRefresh,
-  BiX,
-} from 'react-icons/bi';
+import { BiCollapse, BiExpand, BiRefresh, BiX } from 'react-icons/bi';
 import { BsRobot } from 'react-icons/bs';
 import { IoSend } from 'react-icons/io5';
 import type { Components } from 'react-markdown';
@@ -511,7 +505,7 @@ export const MentorChat = ({ chapterId, language }: MentorChatProps) => {
                 className="bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 text-white px-4"
               >
                 {isLoading ? (
-                  <BiLoaderAlt size={18} className="animate-spin" />
+                  <InlineLoader className="size-[18px]" />
                 ) : (
                   <IoSend size={18} />
                 )}

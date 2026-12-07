@@ -1,0 +1,172 @@
+/**
+ * The configuration of one academy built from this code: what it looks like
+ * (`identity`) and what it does (`features`). An academy's
+ * `brands/<id>/config.ts` states only what differs from the defaults below,
+ * which are Plan ₿ Academy's: a config of `{}` is Plan ₿ Academy, pixel for
+ * pixel and page for page.
+ *
+ * Plain TypeScript, no Vite: the vite config, the app and the unit tests read
+ * it as is.
+ */
+
+/**
+ * The visual identity. Files are named relative to the academy's folder
+ * (`brands/<id>/`). A slot left out keeps Plan ₿ Academy's value, from
+ * `packages/ui/src/brand/planb.ts`; `brand.vite.ts` builds the `brand`
+ * module of `@blms/ui` from these slots, and pages draw them through
+ * `@blms/ui` (`BrandLogo`, `ProgressMarker`, the loaders, `brand.*`).
+ */
+export interface Identity {
+  /** Tab title, footer, meta tags. */
+  siteName?: string;
+  /** Horizontal logo, for light (`black`) and dark (`white`) backgrounds. */
+  logo?: { black: string; white: string };
+  /** Tab icon, in production and on testnet. */
+  favicon?: string;
+  /** Every loading visual: spinners, and the full-screen mark while the app boots. */
+  loadingMark?: { black: string; orange: string; boot: string };
+  /**
+   * Where a learner is on a progress bar: an image (`file`), a vertical
+   * rounded line in a colour, or nothing.
+   */
+  progressMarker?:
+    | { kind: 'image'; file: string }
+    | { kind: 'line'; color: string }
+    | { kind: 'none' };
+  /** Decoration in the corner of dialogs: a file, or null for none. */
+  dialogCorner?: string | null;
+  /**
+   * The cover of a course book (book tab, page 1 of its PDF): colours and
+   * the mark (a file) drawn at the top. Its `accent` is also the accent of
+   * book-style quotes.
+   */
+  bookCover?: {
+    background: string;
+    halo: string;
+    accent: string;
+    text: string;
+    mark: string;
+  };
+}
+
+/**
+ * Plan ₿ Academy sections an academy may not use, one switch each. A
+ * section that is off loses its links, menu entries and blocks, and its
+ * URLs send back home (`sections.ts`).
+ */
+export interface Sections {
+  /** Events, tickets, Plan ₿ Week (`/events`), the bookings admin panel. */
+  events: boolean;
+  /** Personal calendar (`/calendar`). */
+  calendar: boolean;
+  /** Live classes (`/live-classes`). */
+  liveClasses: boolean;
+  /** Educator content, its guide and its administration. */
+  educatorContent: boolean;
+  /** Career portal (`/career-portal`) and its admin panel. */
+  careerPortal: boolean;
+  /** Certifications (`/certifications`). */
+  certifications: boolean;
+  /** Plan ₿ Conferences replays (`/resources/conferences`). */
+  conferences: boolean;
+  /** Plan ₿ Labs (`/plan-b-labs`). */
+  labs: boolean;
+  /** The About page (`/about`): Plan ₿'s own team and story. */
+  about: boolean;
+}
+
+/** What the academy does. Every value has a default (Plan ₿ Academy's). */
+export interface Features {
+  /** Plan ₿ Academy sections, all on by default. */
+  sections: Sections;
+}
+
+/** What an academy's `config.ts` writes: only what differs from the defaults. */
+export interface BrandInput {
+  identity?: Identity;
+  features?: Partial<Omit<Features, 'sections'>> & {
+    sections?: Partial<Sections>;
+  };
+}
+
+/** An academy, resolved: its folder name, its identity, every feature set. */
+export interface BrandConfig {
+  id: string;
+  identity: Identity;
+  features: Features;
+}
+
+/** Plan ₿ Academy's features: the default of every academy. */
+export const DEFAULT_FEATURES: Features = {
+  sections: {
+    events: true,
+    calendar: true,
+    liveClasses: true,
+    educatorContent: true,
+    careerPortal: true,
+    certifications: true,
+    conferences: true,
+    labs: true,
+    about: true,
+  },
+};
+
+/** Typed config of an academy (`export default defineBrand({ … })`). */
+export const defineBrand = (input: BrandInput): BrandInput => input;
+
+const IDENTITY_KEYS: readonly (keyof Identity)[] = [
+  'siteName',
+  'logo',
+  'favicon',
+  'loadingMark',
+  'progressMarker',
+  'dialogCorner',
+  'bookCover',
+];
+
+const unknownKeys = (
+  value: object | undefined,
+  known: readonly string[],
+): string[] => Object.keys(value ?? {}).filter((key) => !known.includes(key));
+
+/** The mistakes of a resolved config, as short sentences (none = valid). */
+export const brandErrors = (
+  input: BrandInput,
+  _features: Features,
+): string[] => {
+  const errors = [
+    ...unknownKeys(input, ['identity', 'features']).map(
+      (key) => `unknown key "${key}"`,
+    ),
+    ...unknownKeys(input.identity, IDENTITY_KEYS).map(
+      (key) => `unknown identity key "${key}"`,
+    ),
+    ...unknownKeys(input.features, Object.keys(DEFAULT_FEATURES)).map(
+      (key) => `unknown feature "${key}"`,
+    ),
+    ...unknownKeys(
+      input.features?.sections,
+      Object.keys(DEFAULT_FEATURES.sections),
+    ).map((key) => `unknown section "${key}"`),
+  ];
+  return errors;
+};
+
+/**
+ * An academy's config with every default filled in. Throws, naming the
+ * academy, on a mistake: a build never runs a half-understood config.
+ */
+export const resolveBrand = (id: string, input: BrandInput): BrandConfig => {
+  const features: Features = {
+    ...DEFAULT_FEATURES,
+    ...input.features,
+    sections: { ...DEFAULT_FEATURES.sections, ...input.features?.sections },
+  };
+  const errors = brandErrors(input, features);
+  if (errors.length > 0) {
+    throw new Error(
+      `Academy "${id}" (src/brands/${id}/config.ts): ${errors.join('; ')}`,
+    );
+  }
+  return { id, identity: { ...input.identity }, features };
+};

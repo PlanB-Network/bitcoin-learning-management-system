@@ -3,7 +3,6 @@ import { Progress } from '@blms/ui';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { TbChevronRight } from 'react-icons/tb';
-import OrangePill from '#src/assets/icons/orange_pill_color.svg';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
 
 interface InProgressCourseCardProps {
@@ -39,7 +38,6 @@ export const InProgressCourseCard = ({
             <Progress
               total={courseProgress.totalChapters}
               completed={courseProgress.completedChaptersCount}
-              pillImage={OrangePill}
             />
           </div>
         </div>

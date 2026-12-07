@@ -1,10 +1,9 @@
 import type { CheckoutData } from '@blms/types';
-import { Button, cn } from '@blms/ui';
+import { BrandLogo, Button, cn } from '@blms/ui';
 import { Link } from '@tanstack/react-router';
 import { QRCodeSVG } from 'qrcode.react';
 import { Trans, useTranslation } from 'react-i18next';
 import { AiOutlineCopy } from 'react-icons/ai';
-import PlanBLogo from '../assets/logo/pba-horizontal-black.svg?react';
 
 interface PaymentQrProps extends React.HTMLProps<HTMLDivElement> {
   checkoutData: CheckoutData;
@@ -26,7 +25,7 @@ export const PaymentQr = ({ checkoutData, onBack }: PaymentQrProps) => {
   return (
     <>
       <div className="items-center justify-center w-full max-w-96 lg:w-96 flex flex-col gap-6 md:gap-8 max-lg:pb-6 max-lg:pt-8 mt-auto mb-4">
-        <PlanBLogo className="w-60 h-auto" />
+        <BrandLogo className="w-60 h-auto" />
         <span className="text-center text-sm lg:text-base">
           {t('courses.payment.qr_unified')}
         </span>

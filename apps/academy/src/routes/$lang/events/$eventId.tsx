@@ -1,5 +1,12 @@
 import { LANGUAGES_MAP } from '@blms/shared';
-import { Banner, BannerTitle, Button, Image, Loader } from '@blms/ui';
+import {
+  Banner,
+  BannerTitle,
+  BrandLogo,
+  Button,
+  Image,
+  Loader,
+} from '@blms/ui';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { useContext, useEffect, useState } from 'react';
@@ -16,7 +23,6 @@ import {
 } from 'react-icons/tb';
 import { z } from 'zod';
 import CheckPixel from '#src/assets/icons/pixelated/check.svg?react';
-import PlanBLogoBlack from '#src/assets/logo/pba-horizontal-black.svg?react';
 import { AuthModal } from '#src/components/AuthModals/auth-modal.tsx';
 import { AuthModalState } from '#src/components/AuthModals/props.ts';
 import { PageLayout } from '#src/components/page-layout.tsx';
@@ -348,7 +354,7 @@ function EventDetails() {
                   {event.name}
                 </h1>
                 {event.projectId === 'cd62a137-baad-4133-b90d-711963e510c7' ? (
-                  <PlanBLogoBlack className="h-auto w-32.5" />
+                  <BrandLogo className="h-auto w-32.5" />
                 ) : (
                   <span className="title-small md:title-medium text-neutral-600">
                     {event.projectName}

@@ -1,10 +1,16 @@
 import type { Ticket } from '@blms/types';
-import { BasicModal, Button, Card, DialogClose, EmptyState } from '@blms/ui';
+import {
+  BasicModal,
+  Button,
+  Card,
+  DialogClose,
+  EmptyState,
+  InlineLoader,
+} from '@blms/ui';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FiLoader } from 'react-icons/fi';
 import { TbTicketOff } from 'react-icons/tb';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
 import { AppContext } from '#src/providers/context.js';
@@ -231,7 +237,7 @@ const Buttons = ({
             {t('words.download')}
             {isPendingTicket || isPendingChapter ? (
               <span className="ml-3">
-                <FiLoader />
+                <InlineLoader />
               </span>
             ) : null}
           </Button>

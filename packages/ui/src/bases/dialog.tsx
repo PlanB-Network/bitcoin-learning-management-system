@@ -2,8 +2,8 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import * as React from 'react';
 import { IoMdClose } from 'react-icons/io';
 import { TbX } from 'react-icons/tb';
-import CroppedPill from '#src/assets/icons/cropped_pill.svg';
 import { cn } from '#src/lib/utils.ts';
+import { brand } from '../brand/brand.ts';
 
 interface DialogTitleProps
   extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title> {
@@ -159,8 +159,8 @@ const BasicModal = ({
           )}
         >
           <div className="w-6.5 md:w-9.5 self-end mx-6 shrink-0">
-            {showPill && (
-              <img src={CroppedPill} alt="Cropped Pill" className="w-full" />
+            {showPill && brand.dialogCorner && (
+              <img src={brand.dialogCorner} alt="" className="w-full" />
             )}
           </div>
           <DialogTitle className="whitespace-pre-line subtitle-small md:subtitle-base px-4 py-3 min-h-10 md:min-h-12">

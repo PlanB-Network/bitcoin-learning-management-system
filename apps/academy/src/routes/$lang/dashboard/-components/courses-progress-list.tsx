@@ -1,5 +1,4 @@
-import { cn } from '@blms/ui';
-import OrangePill from '#src/assets/icons/orange_pill_color.svg';
+import { cn, ProgressMarker } from '@blms/ui';
 
 export interface ProgressBarProps {
   courseCompletedChapters: number;
@@ -33,10 +32,8 @@ export const ProgressBar = ({
               style={{ width: `${100 / courseTotalChapters}%` }}
             >
               {index === filledRectangles - 1 && (
-                <img
-                  src={OrangePill}
+                <ProgressMarker
                   className={cn('absolute min-w-3 w-3 -right-1 z-10')}
-                  alt="Orange Pill"
                 />
               )}
             </div>
@@ -50,8 +47,7 @@ export const ProgressBar = ({
             width: `${(courseCompletedChapters / courseTotalChapters) * 100}%`,
           }}
         />
-        <img
-          src={OrangePill}
+        <ProgressMarker
           className={cn(
             'absolute z-10 aspect-auto min-w-3 w-3',
             courseCompletedChapters / courseTotalChapters > 1 && 'hidden',
@@ -59,7 +55,6 @@ export const ProgressBar = ({
           style={{
             left: `${(courseCompletedChapters / courseTotalChapters) * 100 - 2}%`,
           }}
-          alt="Orange Pill"
         />
       </div>
     </>

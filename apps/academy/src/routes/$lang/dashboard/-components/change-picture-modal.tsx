@@ -2,6 +2,7 @@ import {
   BasicModal,
   Button,
   cn,
+  InlineLoader,
   SegmentedControl,
   SegmentedControlItem,
 } from '@blms/ui';
@@ -16,7 +17,6 @@ import {
 } from 'cropperjs-react-wrapper';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import spinner from '#src/assets/icons/spinner.svg';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
 
 interface Props {
@@ -183,7 +183,7 @@ export const ChangePictureModal = (props: Props) => {
             (loading ? (
               <div className="flex gap-2 px-2">
                 <span>{t('dashboard.profile.saving')}</span>
-                <img src={spinner} alt="spinner" className="size-6" />
+                <InlineLoader className="size-6" />
               </div>
             ) : (
               <>

@@ -4,6 +4,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TbChevronsDown, TbLicenseOff } from 'react-icons/tb';
+import { isSectionOn } from '#src/brands/sections.ts';
 import { PageLayout } from '#src/components/page-layout.tsx';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
 import { FilterDropdown } from '#src/patterns/filter-dropdown.tsx';
@@ -32,7 +33,7 @@ function SearchPage() {
   const availableCategories = [
     // Main categories
     'courses',
-    'events',
+    ...(isSectionOn('events') ? ['events'] : []),
     'tutorials',
     'professors',
     // Resources
@@ -43,7 +44,7 @@ function SearchPage() {
     'projects',
     'research_papers',
     'youtube_channels',
-    'conference_replays',
+    ...(isSectionOn('conferences') ? ['conference_replays'] : []),
     'glossary_words',
     'lecture_replays',
   ];

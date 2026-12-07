@@ -4,6 +4,7 @@ import { cva } from 'class-variance-authority';
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TbCalendarMonth, TbSearch } from 'react-icons/tb';
+import { isSectionHidden } from '#src/brands/sections.ts';
 import { useGreater } from '#src/hooks/use-greater.js';
 import { useSmaller } from '#src/hooks/use-smaller.js';
 import { AppContext } from '#src/providers/context.js';
@@ -35,13 +36,16 @@ export const MetaElements = ({ onClickLogin }: MetaElementsProps) => {
       <div className="h-4.5 w-px bg-neutral-200" />
       {isLoggedIn && !isMobile && (
         <>
-          <Link to={'/calendar'}>
-            <TbCalendarMonth
-              size={24}
-              strokeWidth={1.5}
-              className="text-neutral-500"
-            />
-          </Link>
+          {/* No calendar link when the section is off */}
+          {!isSectionHidden('/calendar') && (
+            <Link to={'/calendar'}>
+              <TbCalendarMonth
+                size={24}
+                strokeWidth={1.5}
+                className="text-neutral-500"
+              />
+            </Link>
+          )}
           <NotificationsPanel />
           <UserRoleAvatar />
         </>

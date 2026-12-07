@@ -1,4 +1,4 @@
-import { cn, DividerSimple } from '@blms/ui';
+import { brand, cn, DividerSimple } from '@blms/ui';
 import { Link } from '@tanstack/react-router';
 import { Trans, useTranslation } from 'react-i18next';
 import {
@@ -11,7 +11,8 @@ import {
 } from 'react-icons/bs';
 import Nostr from '#src/assets/icons/nostr.svg?react';
 import Rumble from '#src/assets/icons/rumble.svg?react';
-import PlanBLogoBlack from '../assets/logo/pba-horizontal-black.svg';
+import { isSectionHidden } from '#src/brands/sections.ts';
+import { SITE_NAME } from '#src/utils/meta.js';
 
 const SOCIAL_LINKS = [
   {
@@ -79,7 +80,7 @@ export const Footer = ({
     { label: t('words.professors'), to: '/professors' },
     { label: t('labs.planBLabs'), to: '/plan-b-labs' },
     { label: t('words.legal'), to: '/legal' },
-  ];
+  ].filter((link) => !isSectionHidden(link.to));
 
   return (
     <footer className="pt-3 md:pt-6 w-full">
@@ -100,7 +101,7 @@ export const Footer = ({
           <div className="flex items-center py-8 px-2 justify-between gap-4 flex-wrap">
             <div className="flex items-center gap-2.5 text-neutral-400">
               <span className="body-small truncate">
-                Plan ₿ Academy • {new Date().getFullYear()} –{' '}
+                {SITE_NAME} • {new Date().getFullYear()} –{' '}
                 {t('footer.FOSSOpenContent')}
               </span>
               <a
@@ -132,8 +133,8 @@ export const Footer = ({
         <div className="flex flex-col w-full p-4 pb-0 pt-6 gap-6">
           <div className="w-full flex flex-col justify-center gap-6">
             <img
-              src={PlanBLogoBlack}
-              alt="Logo Plan ₿ Academy"
+              src={brand.logo.black}
+              alt={`Logo ${SITE_NAME}`}
               className="w-26.5"
             />
             <NavigationSection
@@ -159,7 +160,9 @@ export const Footer = ({
               <BsGithub size={14} />
             </a>
           </span>
-          <span>Plan ₿ Academy • {new Date().getFullYear()}</span>
+          <span>
+            {SITE_NAME} • {new Date().getFullYear()}
+          </span>
         </div>
       </div>
     </footer>

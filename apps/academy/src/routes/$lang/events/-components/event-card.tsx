@@ -1,10 +1,9 @@
 import type { JoinedEvent } from '@blms/types';
-import { cn, Flag, Image } from '@blms/ui';
+import { BrandLogo, cn, Flag, Image } from '@blms/ui';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import type { IconType } from 'react-icons/lib';
 import { TbCalendarEvent, TbChevronRight } from 'react-icons/tb';
-import PlanBLogoBlack from '#src/assets/logo/pba-horizontal-black.svg?react';
 import { formatShortDateRange } from '#src/utils/date.js';
 import { resourceImgUrl } from '#src/utils/index.ts';
 
@@ -42,7 +41,7 @@ export const EventCard = ({ event }: EventCardProps) => {
             {event.name}
           </span>
           {event.projectId === 'cd62a137-baad-4133-b90d-711963e510c7' ? (
-            <PlanBLogoBlack className="h-auto w-21.5 max-sm:hidden" />
+            <BrandLogo className="h-auto w-21.5 max-sm:hidden" />
           ) : (
             <span className="text-neutral-400 text-sm leading-snug -tracking-015px max-sm:hidden">
               {event.projectName}

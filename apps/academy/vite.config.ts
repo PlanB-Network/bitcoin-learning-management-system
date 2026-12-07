@@ -8,6 +8,8 @@ import { defineConfig } from 'vite';
 import svgr from 'vite-plugin-svgr';
 import tsconfigPaths from 'vite-tsconfig-paths';
 
+import { brandPlugin } from './brand.vite.ts'; // brand: academy config
+
 const UI_PACKAGE_ASSETS = '../../packages/ui/src/assets';
 
 // Modules to be treated as external during the build
@@ -48,6 +50,7 @@ export default defineConfig({
     ),
   },
   plugins: [
+    brandPlugin(__dirname), // brand: VITE_BRAND or src/brands/selected.ts
     svgr(),
     tsconfigPaths({
       root: './',

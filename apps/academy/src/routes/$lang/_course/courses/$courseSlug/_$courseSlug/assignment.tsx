@@ -48,8 +48,7 @@ import { WeightIndicator } from '#src/routes/$lang/dashboard/professor/-componen
 import { formatDate, formatDateRange, formatTime } from '#src/utils/date.ts';
 import { isTestnetOrDevelopmentEnvironment } from '#src/utils/misc.ts';
 import { trpc } from '#src/utils/trpc.ts';
-import { CourseTitle } from '../-components/course-title.tsx';
-import { getTabs } from '../-utils/get-tabs.tsx';
+import { courseNavbar } from '../-utils/course-navbar.tsx';
 import { SectionTitle } from './credits.tsx';
 
 export const Route = createFileRoute(
@@ -364,8 +363,7 @@ function Assignment() {
       title={t('dashboard.course.assignment')}
       layoutSize="max"
       overTitleMobile={course ? course.name : undefined}
-      navbarTitle={course ? <CourseTitle course={course} /> : undefined}
-      tabs={course ? getTabs(course, courseProgress) : []}
+      {...courseNavbar(course, courseProgress)}
     >
       <section className="flex flex-col w-full max-w-[1000px] gap-4 md:gap-8">
         {!hasSubmittedWork && (

@@ -1,9 +1,9 @@
+import { BootLoader } from '@blms/ui';
 import { StrictMode, Suspense } from 'react';
 import * as ReactDOM from 'react-dom/client';
 
 import { AppProvider } from './providers/app.tsx';
 import './utils/i18n';
-import OrangePill from '#src/assets/icons/loading_pill.svg';
 
 import '../../../packages/ui/src/styles/global.css';
 import { isPearApp } from './env.ts';
@@ -74,16 +74,7 @@ if (isPearApp && typeof Pear !== 'undefined') {
 
 root.render(
   <StrictMode>
-    <Suspense
-      fallback={
-        <img
-          src={OrangePill}
-          className="w-[100px] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-          loading="lazy"
-          alt="Orange pill"
-        />
-      }
-    >
+    <Suspense fallback={<BootLoader />}>
       <AppProvider>
         <div />
       </AppProvider>

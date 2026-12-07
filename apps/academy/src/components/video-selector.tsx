@@ -331,7 +331,7 @@ function DisplayVideo({
 
       return (
         <div className="">
-          <Suspense fallback={<div>Loading...</div>}>
+          <Suspense fallback={<Loader size={'s'} />}>
             <PearVideoPlayer videoKey={videoKey} />
           </Suspense>
         </div>

@@ -1,9 +1,9 @@
-import { Button, cn } from '@blms/ui';
+import { BrandLogo, Button, cn } from '@blms/ui';
 import { Link } from '@tanstack/react-router';
 import { useContext, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TbCalendarMonth, TbMenu, TbSearch, TbX } from 'react-icons/tb';
-import PlanBLogoBlack from '#src/assets/logo/pba-horizontal-black.svg?react';
+import { isSectionHidden } from '#src/brands/sections.ts';
 import { AppContext } from '#src/providers/context.js';
 import { SideBarContent } from '../sidebar-content.tsx';
 import { LanguageSelectorMobile } from './language-selector.tsx';
@@ -59,7 +59,7 @@ export const MobileMenu = ({
     <>
       <div className="flex w-full items-center justify-between lg:hidden">
         <Link to="/" className="w-fit">
-          <PlanBLogoBlack className="h-5 w-auto" />
+          <BrandLogo className="h-5 w-auto" />
         </Link>
         <div className="flex items-center gap-2">
           {isLoggedIn ? (
@@ -101,7 +101,8 @@ export const MobileMenu = ({
             <Link to="/search">
               <TbSearch className="text-neutral-500 stroke-[1.5px] size-6 shrink-0" />
             </Link>
-            {isLoggedIn && (
+            {/* No calendar link when the section is off */}
+            {isLoggedIn && !isSectionHidden('/calendar') && (
               <Link to="/calendar">
                 <TbCalendarMonth className="text-neutral-500 stroke-[1.5px] size-6 shrink-0" />
               </Link>

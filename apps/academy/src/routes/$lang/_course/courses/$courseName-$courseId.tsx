@@ -7,6 +7,7 @@ import {
   customToast,
   Divider,
   Image,
+  InlineLoader,
   ListItem,
   Loader,
   PublicComment,
@@ -28,7 +29,6 @@ import React, {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaLock } from 'react-icons/fa';
-import { FiLoader } from 'react-icons/fi';
 import { TbCheck } from 'react-icons/tb';
 import ReactMarkdown from 'react-markdown';
 import { z } from 'zod';
@@ -742,7 +742,7 @@ function CourseDetails() {
         {t('courses.chapter.detail.ticketDownload')}
         {downloadTicketIsPending ? (
           <span className="ml-3">
-            <FiLoader />
+            <InlineLoader />
           </span>
         ) : null}
       </Button>

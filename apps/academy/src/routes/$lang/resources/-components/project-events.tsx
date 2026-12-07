@@ -2,6 +2,7 @@ import type { JoinedEvent } from '@blms/types';
 import { EmptyState } from '@blms/ui';
 import { useTranslation } from 'react-i18next';
 import { TbCalendarEvent } from 'react-icons/tb';
+import { isSectionOn } from '#src/brands/sections.ts';
 import { EventCard } from '#src/routes/$lang/events/-components/event-card.tsx';
 
 interface ProjectEventsProps {
@@ -10,6 +11,7 @@ interface ProjectEventsProps {
 
 export const ProjectEvents = ({ events }: ProjectEventsProps) => {
   const { t } = useTranslation();
+  if (!isSectionOn('events')) return null;
   const sortedEvents = [...events]
     .filter((event) => {
       const now = Date.now();

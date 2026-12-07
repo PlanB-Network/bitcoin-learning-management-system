@@ -1,14 +1,19 @@
 import { GeneralPaymentItem } from '@blms/constants';
 import type { CouponCode, JoinedEvent } from '@blms/types';
-import { Button, Checkbox, cn, Divider } from '@blms/ui';
+import {
+  BrandLogo,
+  Button,
+  Checkbox,
+  cn,
+  Divider,
+  InlineLoader,
+} from '@blms/ui';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { type JSX, useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import ReactMarkdown from 'react-markdown';
 import checkGreen from '#src/assets/icons/check_green.svg';
-import spinner from '#src/assets/icons/spinner.svg';
-import PlanBLogo from '#src/assets/logo/pba-horizontal-black.svg?react';
 import { PaymentCallout } from '#src/components/payment-callout.js';
 import { trpc } from '#src/utils/trpc.js';
 
@@ -154,7 +159,7 @@ export const PaymentDescription = ({
 
             {isLoading === true && (
               <div className="absolute inset-y-0 right-0 flex items-center pr-3">
-                <img src={spinner} alt="spinner" className="size-6" />
+                <InlineLoader className="size-6" />
               </div>
             )}
             {isCouponValid === true && (
@@ -183,7 +188,7 @@ export const PaymentDescription = ({
   return (
     <>
       <div className="items-center justify-center w-full max-w-96 lg:w-96 flex flex-col gap-4 md:gap-6 max-lg:pb-6 max-lg:pt-8 mt-auto max-lg:px-4">
-        <PlanBLogo className="w-60 h-auto max-lg:hidden" />
+        <BrandLogo className="w-60 h-auto max-lg:hidden" />
         {callout ? <PaymentCallout description={callout} /> : null}
         <div className="w-full flex flex-col">
           {splitDescription?.map((desc) => (

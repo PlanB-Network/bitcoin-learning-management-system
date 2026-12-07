@@ -19,9 +19,8 @@ import { CourseContext } from '#src/providers/courseContext.tsx';
 import { ONE_DAY_IN_MS } from '#src/utils/date.ts';
 import { trpc } from '#src/utils/trpc.ts';
 import { TimeStampDialog } from '../-components/course-exam/course-exam-result.tsx';
-import { CourseTitle } from '../-components/course-title.tsx';
 import { AnswersReviewPanel } from '../-components/shared-between-exams/answers-review-panel.tsx';
-import { getTabs } from '../-utils/get-tabs.tsx';
+import { courseNavbar } from '../-utils/course-navbar.tsx';
 import { SectionTitle } from './credits.tsx';
 
 export const Route = createFileRoute(
@@ -52,8 +51,7 @@ function CourseRetakeExam() {
       title={t('courses.exam.scoreAndDiploma')}
       layoutSize="max"
       overTitleMobile={course ? course.name : undefined}
-      navbarTitle={course ? <CourseTitle course={course} /> : undefined}
-      tabs={course ? getTabs(course, courseProgress?.[0]) : []}
+      {...courseNavbar(course, courseProgress?.[0])}
     >
       {course && (
         <div className="flex flex-col w-full">

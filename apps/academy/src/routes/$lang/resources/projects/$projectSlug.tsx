@@ -12,6 +12,7 @@ import {
 } from 'react-icons/tb';
 import { z } from 'zod';
 import Nostr from '#src/assets/icons/nostr.svg?react';
+import { isSectionOn } from '#src/brands/sections.ts';
 import { PageLayout } from '#src/components/page-layout.tsx';
 import { useNavigateMisc } from '#src/hooks/use-navigate-misc.ts';
 import { CourseCard } from '#src/patterns/course-card.tsx';
@@ -78,13 +79,17 @@ function Project() {
   );
 
   const { data: events } = useQuery(
-    trpc.content.getRecentEvents.queryOptions(),
+    // No event or conference query when the section is off
+    trpc.content.getRecentEvents.queryOptions(undefined, {
+      enabled: isSectionOn('events'),
+    }),
   );
 
   const { data: conferenceReplays } = useQuery(
-    trpc.content.getConferences.queryOptions({
-      projectId: params.projectId,
-    }),
+    trpc.content.getConferences.queryOptions(
+      { projectId: params.projectId },
+      { enabled: isSectionOn('conferences') },
+    ),
   );
 
   const { data: newsletters } = useQuery(
@@ -204,7 +209,7 @@ function Project() {
             {project.description}
           </p>
 
-          {filteredEvents.length > 0 && (
+          {isSectionOn('events') && filteredEvents.length > 0 && (
             <ProjectEvents events={filteredEvents} />
           )}
 
@@ -228,15 +233,20 @@ function Project() {
             </RelatedResource>
           )}
 
-          {conferenceReplays && conferenceReplays.length > 0 && (
-            <RelatedResource category={t('resources.conferences.title')}>
-              <div className="flex flex-wrap gap-2 md:gap-6">
-                {conferenceReplays.map((conference) => (
-                  <ConferenceCard key={conference.id} conference={conference} />
-                ))}
-              </div>
-            </RelatedResource>
-          )}
+          {isSectionOn('conferences') &&
+            conferenceReplays &&
+            conferenceReplays.length > 0 && (
+              <RelatedResource category={t('resources.conferences.title')}>
+                <div className="flex flex-wrap gap-2 md:gap-6">
+                  {conferenceReplays.map((conference) => (
+                    <ConferenceCard
+                      key={conference.id}
+                      conference={conference}
+                    />
+                  ))}
+                </div>
+              </RelatedResource>
+            )}
 
           {newsletters && newsletters.length > 0 && (
             <RelatedResource category={t('resources.newsletters.title')}>

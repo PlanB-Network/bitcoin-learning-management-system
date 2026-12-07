@@ -21,6 +21,7 @@ import Replay from '#src/assets/icons/pixelated/navbar/replay.svg?react';
 import Target from '#src/assets/icons/pixelated/navbar/target.svg?react';
 import TasksList from '#src/assets/icons/pixelated/navbar/tasks_list.svg?react';
 import Ticket from '#src/assets/icons/pixelated/navbar/ticket.svg?react';
+import { isSectionHidden } from '#src/brands/sections.ts';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
 import { AppContext } from '#src/providers/context.tsx';
 
@@ -202,7 +203,10 @@ export const SideBarContent = ({
             ) : null}
           </div>
 
-          <div className="w-full max-w-[209px] mx-auto h-px bg-[#E8E8E8]" />
+          {/* No separator when the educator section is off */}
+          {!isSectionHidden('/educator-content') && (
+            <div className="w-full max-w-[209px] mx-auto h-px bg-[#E8E8E8]" />
+          )}
           <div className="flex flex-col gap-1">
             <SideBarItem
               icon={EducatorContentBlue}
@@ -415,7 +419,11 @@ const iconVariants = cva('shrink-0', {
   },
 });
 
-export const SideBarItem = ({
+// A link to a section this brand does not use is not rendered
+export const SideBarItem = (props: SideBarItemProps) =>
+  isSectionHidden(props.link) ? null : <SideBarItemContent {...props} />;
+
+const SideBarItemContent = ({
   icon,
   iconColor,
   label,

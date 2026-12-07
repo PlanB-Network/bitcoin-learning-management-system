@@ -1,6 +1,7 @@
 import * as ProgressPrimitive from '@radix-ui/react-progress';
 import * as React from 'react';
 
+import { ProgressMarker } from '../brand/brand-components.tsx';
 import { cn } from '../lib/utils.js';
 
 const Progress = React.forwardRef<
@@ -8,9 +9,8 @@ const Progress = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root> & {
     total: number;
     completed: number;
-    pillImage: string;
   }
->(({ className, total, completed, pillImage, ...props }, ref) => {
+>(({ className, total, completed, ...props }, ref) => {
   const progressPercentage = (completed / total) * 100;
 
   return (
@@ -28,10 +28,8 @@ const Progress = React.forwardRef<
           transform: `translateX(-${100 - (progressPercentage || 0)}%)`,
         }}
       />
-      <img
-        src={pillImage}
+      <ProgressMarker
         className="absolute -bottom-3 md:-bottom-3 z-10 min-w-3 w-[13px] h-8"
-        alt="Orange Pill"
         style={{
           left: `${progressPercentage - 2}%`,
         }}
