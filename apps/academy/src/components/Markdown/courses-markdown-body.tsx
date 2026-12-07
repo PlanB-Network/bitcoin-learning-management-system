@@ -10,6 +10,7 @@ import { LinkRenderer } from './Renderers/link-renderer.tsx';
 import { ParagraphRenderer } from './Renderers/paragraph-renderer.tsx';
 import { TableRenderer } from './Renderers/table-renderer.tsx';
 import { TdRenderer } from './Renderers/td-renderer.tsx';
+import { remarkDropComments } from './utils/remark-drop-comments.ts';
 
 const CoursesMarkdownBody = ({
   content,
@@ -45,7 +46,9 @@ const CoursesMarkdownBody = ({
         h4: ({ children }) => (
           <h4 className="title-small lg:title-base">{children}</h4>
         ),
-        img: ({ src, alt }) => <ImageVideoRenderer src={src} alt={alt} />,
+        img: ({ src, alt, title }) => (
+          <ImageVideoRenderer src={src} alt={alt} title={title} />
+        ),
         li: ({ children }) => (
           <li className="my-1 body-16px last:mb-0">{children}</li>
         ),
@@ -66,6 +69,7 @@ const CoursesMarkdownBody = ({
       }}
       remarkPlugins={[
         remarkGfm,
+        remarkDropComments,
         rehypeUnwrapImages,
         [
           remarkMath,

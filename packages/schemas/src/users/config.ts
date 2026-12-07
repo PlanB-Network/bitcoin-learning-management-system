@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
 export const envConfigEndpointResultSchema = z.object({
-  stripePublicKey: z.string(),
+  // null when the deployment takes no card payment (no Stripe key)
+  stripePublicKey: z.string().nullable(),
 });
