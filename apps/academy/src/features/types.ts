@@ -30,9 +30,12 @@ type LazyComponent<P> = () => Promise<{ default: ComponentType<P> }>;
 /**
  * Course data some tabs need beyond `getCourse`, loaded once by the pages
  * that draw the tab row (`useCourseFeatureData`) and passed down with the
- * course. Absent or false while unknown; no feature needs any yet.
+ * course. Absent or false while unknown.
  */
-export type CourseFeatureData = Record<never, never>;
+export interface CourseFeatureData {
+  /** The course has verified facts (`sources/sources.yml`). */
+  hasSourceFacts?: boolean;
+}
 
 /** (a) A course tab, shown when the course has the data it needs. */
 export interface FeatureTab {

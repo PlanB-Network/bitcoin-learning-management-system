@@ -168,7 +168,9 @@ describe('feature registry, per academy', () => {
   it('adds nothing to Plan ₿ Academy: no tab, no link upgrade, no tool', () => {
     const planb = featureList(PLANB);
     for (const feature of planb) {
-      const tab = feature.tab?.appliesTo({} as CourseResponse);
+      const tab = feature.tab?.appliesTo({} as CourseResponse, {
+        hasSourceFacts: true,
+      });
       assert.strictEqual(tab ?? false, false, feature.id);
       assert.strictEqual(feature.tool, undefined, feature.id);
     }

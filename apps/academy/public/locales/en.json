@@ -291,9 +291,48 @@
       "reviewAction": "Give your feedback →",
       "reviewCard": "Tell us what you thought of the course: the form is in the « Review » tab."
     },
+    "further": {
+      "chapterOf": "A chapter of that course",
+      "course": "Course",
+      "courses": "Other courses",
+      "empty": "This course does not point to other pages yet.",
+      "glossary": "Glossary",
+      "glossaryNote": "The words of the course defined in the glossary.",
+      "intro": "What the chapters of this course recommend next: tutorials to put it into practice, books and films, other courses, and the glossary terms.",
+      "kinds": {
+        "bet": "Teaching material",
+        "books": "Book",
+        "channels": "Channel",
+        "conferences": "Conference",
+        "lectures": "Lecture",
+        "movies": "Film",
+        "newsletters": "Newsletter",
+        "papers": "Paper",
+        "podcasts": "Podcast",
+        "projects": "Project"
+      },
+      "locked": "This page opens with access to the course.",
+      "reading": "Books and films",
+      "resourcesHome": "Resource library",
+      "tab": "Go further",
+      "title": "Go further",
+      "tutorialCategory": "All tutorials",
+      "tutorials": "Tools and tutorials"
+    },
     "simulator": {
       "newTab": "New tab",
       "open": "Open the simulator"
+    },
+    "sources": {
+      "checkedOn": "Links consulted on {{date}}.",
+      "intro": "The books, articles, original documents and websites this course draws on, chapter by chapter.",
+      "loading": "Loading the sources…",
+      "locked": "The sources of this course open with access to the course.",
+      "otherChapter": "Other passages",
+      "ref": "1 reference",
+      "refs": "{{n}} references",
+      "tab": "Sources",
+      "title": "Sources and references"
     }
   },
   "auth": {

@@ -26,11 +26,12 @@ describe('academy config: defaults', () => {
     assert.strictEqual(DEFAULT_FEATURES.quoteStyle, 'planb');
     assert.strictEqual(DEFAULT_FEATURES.coverStyle, 'square');
     assert.strictEqual(DEFAULT_FEATURES.tutorialNav, 'back');
-    const tabs = ['book', 'aiPack'] as const;
+    const tabs = ['book', 'aiPack', 'sources', 'furtherReading'] as const;
     for (const tab of tabs) {
       assert.strictEqual(DEFAULT_FEATURES[tab], false, tab);
     }
     assert.deepStrictEqual(DEFAULT_FEATURES.simulatorOrigins, []);
+    assert.strictEqual(DEFAULT_FEATURES.mentor, true);
   });
 
   it('fill in whatever a config leaves out, section by section', () => {

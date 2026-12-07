@@ -8,6 +8,7 @@ import type { Components } from 'react-markdown';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
+import { academy } from '#src/brands/academy.ts';
 import { AuthModalState } from '#src/components/AuthModals/props.js';
 import { useAuthModal } from '#src/providers/auth.js';
 import { AppContext } from '#src/providers/context.js';
@@ -102,7 +103,8 @@ export const MentorChat = ({ chapterId, language }: MentorChatProps) => {
   const { session } = useContext(AppContext);
   const { openAuthModal } = useAuthModal();
   const isLoggedIn = !!session?.user;
-  const isEnabled = isTestnetOrDevelopmentEnvironment();
+  const isEnabled =
+    academy.features.mentor && isTestnetOrDevelopmentEnvironment();
 
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);

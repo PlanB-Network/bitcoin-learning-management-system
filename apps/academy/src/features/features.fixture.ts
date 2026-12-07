@@ -11,7 +11,15 @@ export const ALL_ON: Features = {
   ...DEFAULT_FEATURES,
   courseTabs: {
     overviewHome: true,
-    last: ['exam', 'diploma', 'review', 'aiAgent', 'credits'],
+    last: [
+      'exam',
+      'diploma',
+      'review',
+      'aiAgent',
+      'goFurther',
+      'sources',
+      'credits',
+    ],
   },
   diploma: 'browser',
   finalSteps: 'tabs',
@@ -20,4 +28,6 @@ export const ALL_ON: Features = {
   tutorialNav: 'tabs',
   book: true,
   aiPack: true,
+  sources: true,
+  furtherReading: true,
 };

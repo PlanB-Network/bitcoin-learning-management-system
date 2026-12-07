@@ -286,9 +286,48 @@
       "reviewAction": "Donner votre avis →",
       "reviewCard": "Dites-nous ce que vous avez pensé du cours : le formulaire est dans l’onglet « Évaluation »."
     },
+    "further": {
+      "chapterOf": "Un chapitre de ce cours-là",
+      "course": "Cours",
+      "courses": "Autres cours",
+      "empty": "Ce cours ne renvoie pas encore vers d’autres pages.",
+      "glossary": "Glossaire",
+      "glossaryNote": "Les mots du cours définis dans le glossaire.",
+      "intro": "Ce que les chapitres de ce cours recommandent pour continuer : des tutoriels pour passer à la pratique, des lectures et des films, d’autres cours, et les mots du glossaire.",
+      "kinds": {
+        "bet": "Matériel pédagogique",
+        "books": "Livre",
+        "channels": "Chaîne",
+        "conferences": "Conférence",
+        "lectures": "Conférence",
+        "movies": "Film",
+        "newsletters": "Newsletter",
+        "papers": "Article",
+        "podcasts": "Podcast",
+        "projects": "Projet"
+      },
+      "locked": "Cette page s’ouvre avec l’accès au cours.",
+      "reading": "Lectures et films",
+      "resourcesHome": "Bibliothèque de ressources",
+      "tab": "Aller plus loin",
+      "title": "Aller plus loin",
+      "tutorialCategory": "Tous les tutoriels",
+      "tutorials": "Outils et tutoriels"
+    },
     "simulator": {
       "newTab": "Nouvel onglet",
       "open": "Ouvrir le simulateur"
+    },
+    "sources": {
+      "checkedOn": "Liens consultés le {{date}}.",
+      "intro": "Les ouvrages, articles, documents originaux et sites sur lesquels ce cours s’appuie, chapitre par chapitre.",
+      "loading": "Chargement des sources…",
+      "locked": "Les sources de ce cours s’ouvrent avec l’accès au cours.",
+      "otherChapter": "Autres passages",
+      "ref": "1 référence",
+      "refs": "{{n}} références",
+      "tab": "Sources",
+      "title": "Sources et références"
     }
   },
   "auth": {

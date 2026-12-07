@@ -137,12 +137,22 @@ export interface Features {
   book: boolean;
   /** The AI pack course tab (`src/features/ai-pack/`). */
   aiPack: boolean;
+  /** The sources course tab (`src/features/sources/`). */
+  sources: boolean;
+  /** The further reading course tab (`src/features/further/`). */
+  furtherReading: boolean;
   /**
    * Origins serving the simulator engine, e.g. `https://simulator.example`.
    * A mission link to one of them opens the simulator beside the course;
    * empty: every mission link stays a plain link.
    */
   simulatorOrigins: readonly string[];
+  /**
+   * The chapter mentor, an AI chat that needs the API's `GROQ_API_KEY`.
+   * `true`: upstream's rule, shown on test and development environments.
+   * `false`: never shown.
+   */
+  mentor: boolean;
 }
 
 /** What an academy's `config.ts` writes: only what differs from the defaults. */
@@ -182,7 +192,10 @@ export const DEFAULT_FEATURES: Features = {
   tutorialNav: 'back',
   book: false,
   aiPack: false,
+  sources: false,
+  furtherReading: false,
   simulatorOrigins: [],
+  mentor: true,
 };
 
 /** Typed config of an academy (`export default defineBrand({ … })`). */
