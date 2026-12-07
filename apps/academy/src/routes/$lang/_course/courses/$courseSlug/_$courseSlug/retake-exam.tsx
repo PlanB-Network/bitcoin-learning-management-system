@@ -13,7 +13,10 @@ import CertificateSatoshiImage from '#src/assets/courses/completion-diploma-sato
 import ApprovedIcon from '#src/assets/icons/approved.svg?react';
 import LockGif from '#src/assets/icons/lock.gif?no-inline';
 import SandClockGif from '#src/assets/icons/sandClock/sandclock.gif?no-inline';
+import { academy } from '#src/brands/academy.ts';
 import { PageLayout } from '#src/components/page-layout.tsx';
+import { DiplomaPage } from '#src/features/diploma/diploma-page.tsx';
+import { DiplomaTabRedirect } from '#src/features/final-steps/final-step-pages.tsx';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
 import { CourseContext } from '#src/providers/courseContext.tsx';
 import { ONE_DAY_IN_MS } from '#src/utils/date.ts';
@@ -26,7 +29,14 @@ import { SectionTitle } from './credits.tsx';
 export const Route = createFileRoute(
   '/$lang/_course/courses/$courseSlug/_$courseSlug/retake-exam',
 )({
-  component: CourseRetakeExam,
+  // The diploma in the browser (feature `diploma`); the old URL
+  // of the diploma tab when the final steps are tabs (`finalSteps`)
+  component:
+    academy.features.finalSteps === 'tabs'
+      ? DiplomaTabRedirect
+      : academy.features.diploma === 'browser'
+        ? DiplomaPage
+        : CourseRetakeExam,
 });
 
 function CourseRetakeExam() {

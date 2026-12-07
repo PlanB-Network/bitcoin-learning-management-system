@@ -21,10 +21,15 @@ import { FaArrowRightLong } from 'react-icons/fa6';
 import { IoIosArrowForward } from 'react-icons/io';
 import { TbCheck, TbChevronLeft, TbChevronRight } from 'react-icons/tb';
 import { z } from 'zod';
+import { academy } from '#src/brands/academy.ts';
 import { AuthModal } from '#src/components/AuthModals/auth-modal.tsx';
 import { AuthModalState } from '#src/components/AuthModals/props.ts';
 import { MentorChat } from '#src/components/mentor-chat.tsx';
 import { PageLayout } from '#src/components/page-layout.tsx';
+// Browser diploma, final-step tabs
+import { DiplomaPanel } from '#src/features/diploma/diploma-page.tsx';
+import { FinalStepCard } from '#src/features/final-steps/final-step-card.tsx';
+import { finalStepOf } from '#src/features/final-steps/final-steps.ts';
 import { FeatureToolSlot } from '#src/features/hooks.tsx';
 import { useDisclosure } from '#src/hooks/use-disclosure.ts';
 import { useGreater } from '#src/hooks/use-greater.js';
@@ -511,6 +516,10 @@ function CourseChapter() {
     }
   }
 
+  // The review and exam chapters are cards to their tabs (feature `finalSteps`)
+  const finalStepTab =
+    academy.features.finalSteps === 'tabs' ? finalStepOf(chapter) : null;
+
   const isSpecialChapter =
     chapter?.isCourseReview ||
     chapter?.isCourseExam ||
@@ -767,7 +776,13 @@ function CourseChapter() {
                         )}
                       </div>
                     )}
-                  {chapter.isCourseReview && (
+                  {finalStepTab && (
+                    <FinalStepCard
+                      step={finalStepTab}
+                      courseId={chapter.courseId}
+                    />
+                  )}
+                  {chapter.isCourseReview && !finalStepTab && (
                     <div className="mx-4">
                       <CourseReviewComponent
                         courseId={chapter.courseId}
@@ -777,15 +792,23 @@ function CourseChapter() {
                       />
                     </div>
                   )}
-                  {chapter.isCourseExam && (
-                    <CourseExamWorkflow chapter={chapter} />
-                  )}
+                  {chapter.isCourseExam &&
+                    !finalStepTab &&
+                    (academy.features.diploma === 'browser' ? (
+                      <DiplomaPanel />
+                    ) : (
+                      <CourseExamWorkflow chapter={chapter} />
+                    ))}
                   {chapter.isCourseConclusion && (
                     <CourseConclusion chapter={chapter} />
                   )}
-                  {chapter.isSingleTrialExam && (
-                    <SingleTrialExamWorkflow chapter={chapter} />
-                  )}
+                  {chapter.isSingleTrialExam &&
+                    !finalStepTab &&
+                    (academy.features.diploma === 'browser' ? (
+                      <DiplomaPanel />
+                    ) : (
+                      <SingleTrialExamWorkflow chapter={chapter} />
+                    ))}
                   {displayLiveSection &&
                     chapter.liveUrl &&
                     chapter.startDate && (
@@ -818,9 +841,9 @@ function CourseChapter() {
                     </div>
                   )}
 
-                  {!isSpecialChapter && !displayLiveSection && displayNext && (
-                    <BottomButton chapter={chapter} />
-                  )}
+                  {(!isSpecialChapter || finalStepTab) && // a card chapter goes on too
+                    !displayLiveSection &&
+                    displayNext && <BottomButton chapter={chapter} />}
                 </div>
 
                 {!chapter.isCourseExam &&

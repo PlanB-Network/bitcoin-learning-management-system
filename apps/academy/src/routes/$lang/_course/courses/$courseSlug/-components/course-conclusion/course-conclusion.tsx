@@ -13,7 +13,7 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { type JSX, useContext, useEffect, useState } from 'react';
+import { type JSX, useContext, useEffect, useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { TbX } from 'react-icons/tb';
 import congratsDark from '#src/assets/animations/congrats_animation_dark.webm';
@@ -32,6 +32,13 @@ import BookPixel from '#src/assets/icons/pixelated/book.svg?react';
 import SpeechIcon from '#src/assets/icons/speech_icon.svg?react';
 import SuccessParty from '#src/assets/icons/success_party.svg?react';
 import ThumbUp from '#src/assets/icons/thumb-up-pixelated.svg?react';
+import { academy } from '#src/brands/academy.ts';
+// Browser diploma and final-step tabs
+import {
+  localExamResults,
+  readConclusionOutcome,
+} from '#src/features/diploma/conclusion.ts';
+import { finalStepHref } from '#src/features/final-steps/final-steps.ts';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
 import { CourseCurriculum } from '#src/patterns/course-curriculum.tsx';
 import { AppContext } from '#src/providers/context.tsx';
@@ -40,6 +47,10 @@ import { trpc } from '#src/utils/trpc.ts';
 import { CourseReviewComponent } from '../course-review-component.tsx';
 import { ConclusionFinish } from './conclusion-finish.tsx';
 import { StepMessage } from './step-message.tsx';
+
+// The academy's diploma and final steps (`academy.features`)
+const diplomaInBrowser = academy.features.diploma === 'browser';
+const finalStepsAsTabs = academy.features.finalSteps === 'tabs';
 
 interface CourseConclusionProps {
   chapter: CourseChapterResponse;
@@ -94,12 +105,27 @@ export const CourseConclusion = ({ chapter }: CourseConclusionProps) => {
       part.chapters.some((chapter) => chapter.isSingleTrialExam),
     ) || hasAssignment;
 
-  const { data: previousExamResults } = useQuery(
+  const { data: serverExamResults } = useQuery(
     trpc.user.courses.getLatestExamResults.queryOptions(
       { courseId: chapter.courseId },
-      { enabled: step >= 2 && !hasSingleTrialExamOrAssignment },
+      {
+        enabled:
+          step >= 2 && !hasSingleTrialExamOrAssignment && !diplomaInBrowser,
+      },
     ),
   );
+
+  // In browser mode the exam result is this browser's (localStorage), never the server's
+  const browserExamResults = useMemo(
+    () =>
+      diplomaInBrowser && step >= 2
+        ? localExamResults(readConclusionOutcome(chapter.courseId))
+        : undefined,
+    [chapter.courseId, step],
+  );
+  const previousExamResults = diplomaInBrowser
+    ? (browserExamResults as CourseExamResultsExtended | undefined)
+    : serverExamResults;
 
   const completeAllChaptersMutation = useMutation(
     trpc.user.courses.completeAllChapters.mutationOptions({
@@ -650,6 +676,7 @@ const StepsContent = ({
   const hasExamSucceeded = !!previousExamResults?.succeeded;
   const shouldShowExamStep = step >= 3 && step <= 4;
   const isExamButtonDisabled =
+    !diplomaInBrowser && // retake at once
     hasExamResults &&
     !hasExamSucceeded &&
     new Date(previousExamResults.startedAt).getTime() + ONE_DAY_IN_MS >
@@ -735,7 +762,25 @@ const StepsContent = ({
               {t('courses.review.feedback')}
             </span>
             <div>
-              {course && reviewChapterId ? (
+              {course && reviewChapterId && finalStepsAsTabs ? ( // the form is in the review tab
+                <div className="flex max-md:flex-col items-center justify-center gap-4">
+                  <Link to={finalStepHref(course.id, 'review')}>
+                    <Button variant="primary" size="l">
+                      {t('features.finalSteps.reviewAction')}
+                    </Button>
+                  </Link>
+                  <Button
+                    variant="outline"
+                    size="l"
+                    onClick={() => {
+                      scrollToHeader();
+                      setIsCourseReviewSkipped(true);
+                    }}
+                  >
+                    {t('words.skip')}
+                  </Button>
+                </div>
+              ) : course && reviewChapterId ? (
                 <CourseReviewComponent
                   courseId={course?.id}
                   chapterId={reviewChapterId}
@@ -815,7 +860,9 @@ const StepsContent = ({
                       </span>
                     </span>
                     <br />
-                    {!hasExamSucceeded && t('courses.exam.dontWorryRetake')}
+                    {!hasExamSucceeded &&
+                      !diplomaInBrowser && // no 24 h wait
+                      t('courses.exam.dontWorryRetake')}
                   </>
                 )
               ) : (
@@ -844,7 +891,11 @@ const StepsContent = ({
                 <div className="flex max-md:flex-col gap-4">
                   <Button disabled={isExamButtonDisabled}>
                     <Link
-                      to="/courses/$courseId/$chapterId"
+                      to={
+                        finalStepsAsTabs && course // the exam tab
+                          ? finalStepHref(course.id, 'exam')
+                          : '/courses/$courseId/$chapterId'
+                      }
                       params={{
                         chapterId: multiAttemptsExamChapterId,
                         courseId: course?.id,

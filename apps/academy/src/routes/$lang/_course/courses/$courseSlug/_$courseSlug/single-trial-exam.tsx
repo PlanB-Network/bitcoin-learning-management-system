@@ -22,7 +22,10 @@ import { TbAlertOctagon, TbDownload } from 'react-icons/tb';
 import ApprovedIcon from '#src/assets/icons/approved.svg?react';
 import Finish from '#src/assets/icons/finish.svg?react';
 import SuccessExam from '#src/assets/icons/success_party.svg?react';
+import { academy } from '#src/brands/academy.ts';
 import { PageLayout } from '#src/components/page-layout.tsx';
+import { DiplomaPage } from '#src/features/diploma/diploma-page.tsx';
+import { DiplomaTabRedirect } from '#src/features/final-steps/final-step-pages.tsx';
 import { useSmaller } from '#src/hooks/use-smaller.ts';
 import { CourseContext } from '#src/providers/courseContext.tsx';
 import { EXAM_QUESTION_DURATION_SECONDS } from '#src/utils/courses.ts';
@@ -34,7 +37,14 @@ import { SectionTitle } from './credits.tsx';
 export const Route = createFileRoute(
   '/$lang/_course/courses/$courseSlug/_$courseSlug/single-trial-exam',
 )({
-  component: SingleTrialExam,
+  // The diploma in the browser (feature `diploma`); the old URL
+  // of the diploma tab when the final steps are tabs (`finalSteps`)
+  component:
+    academy.features.finalSteps === 'tabs'
+      ? DiplomaTabRedirect
+      : academy.features.diploma === 'browser'
+        ? DiplomaPage
+        : SingleTrialExam,
 });
 
 function SingleTrialExam() {

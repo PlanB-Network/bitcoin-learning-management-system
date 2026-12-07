@@ -108,6 +108,10 @@ import { Route as LangCourseCoursesCourseSlugCourseSlugRetakeExamRouteImport } f
 import { Route as LangCourseCoursesCourseSlugCourseSlugOverviewRouteImport } from './routes/$lang/_course/courses/$courseSlug/_$courseSlug/overview';
 import { Route as LangCourseCoursesCourseSlugCourseSlugCreditsRouteImport } from './routes/$lang/_course/courses/$courseSlug/_$courseSlug/credits';
 import { Route as LangCourseCoursesCourseSlugCourseSlugBookRouteImport } from './routes/$lang/_course/courses/$courseSlug/_$courseSlug/book';
+import { Route as LangCourseCoursesCourseSlugCourseSlugExamRouteImport } from './routes/$lang/_course/courses/$courseSlug/_$courseSlug/exam';
+import { Route as LangCourseCoursesCourseSlugCourseSlugDiplomaRouteImport } from './routes/$lang/_course/courses/$courseSlug/_$courseSlug/diploma';
+import { Route as LangCourseCoursesCourseSlugCourseSlugAiPackRouteImport } from './routes/$lang/_course/courses/$courseSlug/_$courseSlug/ai-pack';
+import { Route as LangCourseCoursesCourseSlugCourseSlugReviewRouteImport } from './routes/$lang/_course/courses/$courseSlug/_$courseSlug/review';
 import { Route as LangCourseCoursesCourseSlugCourseSlugAssignmentRouteImport } from './routes/$lang/_course/courses/$courseSlug/_$courseSlug/assignment';
 import { Route as LangCourseCoursesCourseSlugCourseSlugChapterSlugRouteImport } from './routes/$lang/_course/courses/$courseSlug/_$courseSlug/$chapterSlug';
 
@@ -677,6 +681,30 @@ const LangCourseCoursesCourseSlugCourseSlugBookRoute =
     path: '/book',
     getParentRoute: () => LangCourseCoursesCourseSlugCourseSlugRoute,
   } as any);
+const LangCourseCoursesCourseSlugCourseSlugExamRoute =
+  LangCourseCoursesCourseSlugCourseSlugExamRouteImport.update({
+    id: '/exam',
+    path: '/exam',
+    getParentRoute: () => LangCourseCoursesCourseSlugCourseSlugRoute,
+  } as any);
+const LangCourseCoursesCourseSlugCourseSlugDiplomaRoute =
+  LangCourseCoursesCourseSlugCourseSlugDiplomaRouteImport.update({
+    id: '/diploma',
+    path: '/diploma',
+    getParentRoute: () => LangCourseCoursesCourseSlugCourseSlugRoute,
+  } as any);
+const LangCourseCoursesCourseSlugCourseSlugAiPackRoute =
+  LangCourseCoursesCourseSlugCourseSlugAiPackRouteImport.update({
+    id: '/ai-pack',
+    path: '/ai-pack',
+    getParentRoute: () => LangCourseCoursesCourseSlugCourseSlugRoute,
+  } as any);
+const LangCourseCoursesCourseSlugCourseSlugReviewRoute =
+  LangCourseCoursesCourseSlugCourseSlugReviewRouteImport.update({
+    id: '/review',
+    path: '/review',
+    getParentRoute: () => LangCourseCoursesCourseSlugCourseSlugRoute,
+  } as any);
 const LangCourseCoursesCourseSlugCourseSlugAssignmentRoute =
   LangCourseCoursesCourseSlugCourseSlugAssignmentRouteImport.update({
     id: '/assignment',
@@ -776,6 +804,10 @@ export interface FileRoutesByFullPath {
   '/$lang/courses/$courseSlug/assignment': typeof LangCourseCoursesCourseSlugCourseSlugAssignmentRoute;
   '/$lang/courses/$courseSlug/credits': typeof LangCourseCoursesCourseSlugCourseSlugCreditsRoute;
   '/$lang/courses/$courseSlug/book': typeof LangCourseCoursesCourseSlugCourseSlugBookRoute;
+  '/$lang/courses/$courseSlug/exam': typeof LangCourseCoursesCourseSlugCourseSlugExamRoute;
+  '/$lang/courses/$courseSlug/diploma': typeof LangCourseCoursesCourseSlugCourseSlugDiplomaRoute;
+  '/$lang/courses/$courseSlug/ai-pack': typeof LangCourseCoursesCourseSlugCourseSlugAiPackRoute;
+  '/$lang/courses/$courseSlug/review': typeof LangCourseCoursesCourseSlugCourseSlugReviewRoute;
   '/$lang/courses/$courseSlug/overview': typeof LangCourseCoursesCourseSlugCourseSlugOverviewRoute;
   '/$lang/courses/$courseSlug/retake-exam': typeof LangCourseCoursesCourseSlugCourseSlugRetakeExamRoute;
   '/$lang/courses/$courseSlug/single-trial-exam': typeof LangCourseCoursesCourseSlugCourseSlugSingleTrialExamRoute;
@@ -879,6 +911,10 @@ export interface FileRoutesByTo {
   '/$lang/courses/$courseSlug/assignment': typeof LangCourseCoursesCourseSlugCourseSlugAssignmentRoute;
   '/$lang/courses/$courseSlug/credits': typeof LangCourseCoursesCourseSlugCourseSlugCreditsRoute;
   '/$lang/courses/$courseSlug/book': typeof LangCourseCoursesCourseSlugCourseSlugBookRoute;
+  '/$lang/courses/$courseSlug/exam': typeof LangCourseCoursesCourseSlugCourseSlugExamRoute;
+  '/$lang/courses/$courseSlug/diploma': typeof LangCourseCoursesCourseSlugCourseSlugDiplomaRoute;
+  '/$lang/courses/$courseSlug/ai-pack': typeof LangCourseCoursesCourseSlugCourseSlugAiPackRoute;
+  '/$lang/courses/$courseSlug/review': typeof LangCourseCoursesCourseSlugCourseSlugReviewRoute;
   '/$lang/courses/$courseSlug/overview': typeof LangCourseCoursesCourseSlugCourseSlugOverviewRoute;
   '/$lang/courses/$courseSlug/retake-exam': typeof LangCourseCoursesCourseSlugCourseSlugRetakeExamRoute;
   '/$lang/courses/$courseSlug/single-trial-exam': typeof LangCourseCoursesCourseSlugCourseSlugSingleTrialExamRoute;
@@ -983,6 +1019,10 @@ export interface FileRoutesById {
   '/$lang/_course/courses/$courseSlug/_$courseSlug/assignment': typeof LangCourseCoursesCourseSlugCourseSlugAssignmentRoute;
   '/$lang/_course/courses/$courseSlug/_$courseSlug/credits': typeof LangCourseCoursesCourseSlugCourseSlugCreditsRoute;
   '/$lang/_course/courses/$courseSlug/_$courseSlug/book': typeof LangCourseCoursesCourseSlugCourseSlugBookRoute;
+  '/$lang/_course/courses/$courseSlug/_$courseSlug/exam': typeof LangCourseCoursesCourseSlugCourseSlugExamRoute;
+  '/$lang/_course/courses/$courseSlug/_$courseSlug/diploma': typeof LangCourseCoursesCourseSlugCourseSlugDiplomaRoute;
+  '/$lang/_course/courses/$courseSlug/_$courseSlug/ai-pack': typeof LangCourseCoursesCourseSlugCourseSlugAiPackRoute;
+  '/$lang/_course/courses/$courseSlug/_$courseSlug/review': typeof LangCourseCoursesCourseSlugCourseSlugReviewRoute;
   '/$lang/_course/courses/$courseSlug/_$courseSlug/overview': typeof LangCourseCoursesCourseSlugCourseSlugOverviewRoute;
   '/$lang/_course/courses/$courseSlug/_$courseSlug/retake-exam': typeof LangCourseCoursesCourseSlugCourseSlugRetakeExamRoute;
   '/$lang/_course/courses/$courseSlug/_$courseSlug/single-trial-exam': typeof LangCourseCoursesCourseSlugCourseSlugSingleTrialExamRoute;
@@ -1088,6 +1128,10 @@ export interface FileRouteTypes {
     | '/$lang/courses/$courseSlug/assignment'
     | '/$lang/courses/$courseSlug/credits'
     | '/$lang/courses/$courseSlug/book'
+    | '/$lang/courses/$courseSlug/exam'
+    | '/$lang/courses/$courseSlug/diploma'
+    | '/$lang/courses/$courseSlug/ai-pack'
+    | '/$lang/courses/$courseSlug/review'
     | '/$lang/courses/$courseSlug/overview'
     | '/$lang/courses/$courseSlug/retake-exam'
     | '/$lang/courses/$courseSlug/single-trial-exam'
@@ -1191,6 +1235,10 @@ export interface FileRouteTypes {
     | '/$lang/courses/$courseSlug/assignment'
     | '/$lang/courses/$courseSlug/credits'
     | '/$lang/courses/$courseSlug/book'
+    | '/$lang/courses/$courseSlug/exam'
+    | '/$lang/courses/$courseSlug/diploma'
+    | '/$lang/courses/$courseSlug/ai-pack'
+    | '/$lang/courses/$courseSlug/review'
     | '/$lang/courses/$courseSlug/overview'
     | '/$lang/courses/$courseSlug/retake-exam'
     | '/$lang/courses/$courseSlug/single-trial-exam'
@@ -1294,6 +1342,10 @@ export interface FileRouteTypes {
     | '/$lang/_course/courses/$courseSlug/_$courseSlug/assignment'
     | '/$lang/_course/courses/$courseSlug/_$courseSlug/credits'
     | '/$lang/_course/courses/$courseSlug/_$courseSlug/book'
+    | '/$lang/_course/courses/$courseSlug/_$courseSlug/exam'
+    | '/$lang/_course/courses/$courseSlug/_$courseSlug/diploma'
+    | '/$lang/_course/courses/$courseSlug/_$courseSlug/ai-pack'
+    | '/$lang/_course/courses/$courseSlug/_$courseSlug/review'
     | '/$lang/_course/courses/$courseSlug/_$courseSlug/overview'
     | '/$lang/_course/courses/$courseSlug/_$courseSlug/retake-exam'
     | '/$lang/_course/courses/$courseSlug/_$courseSlug/single-trial-exam'
@@ -2099,6 +2151,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangCourseCoursesCourseSlugCourseSlugBookRouteImport;
       parentRoute: typeof LangCourseCoursesCourseSlugCourseSlugRoute;
     };
+    '/$lang/_course/courses/$courseSlug/_$courseSlug/exam': {
+      id: '/$lang/_course/courses/$courseSlug/_$courseSlug/exam';
+      path: '/exam';
+      fullPath: '/$lang/courses/$courseSlug/exam';
+      preLoaderRoute: typeof LangCourseCoursesCourseSlugCourseSlugExamRouteImport;
+      parentRoute: typeof LangCourseCoursesCourseSlugCourseSlugRoute;
+    };
+    '/$lang/_course/courses/$courseSlug/_$courseSlug/diploma': {
+      id: '/$lang/_course/courses/$courseSlug/_$courseSlug/diploma';
+      path: '/diploma';
+      fullPath: '/$lang/courses/$courseSlug/diploma';
+      preLoaderRoute: typeof LangCourseCoursesCourseSlugCourseSlugDiplomaRouteImport;
+      parentRoute: typeof LangCourseCoursesCourseSlugCourseSlugRoute;
+    };
+    '/$lang/_course/courses/$courseSlug/_$courseSlug/ai-pack': {
+      id: '/$lang/_course/courses/$courseSlug/_$courseSlug/ai-pack';
+      path: '/ai-pack';
+      fullPath: '/$lang/courses/$courseSlug/ai-pack';
+      preLoaderRoute: typeof LangCourseCoursesCourseSlugCourseSlugAiPackRouteImport;
+      parentRoute: typeof LangCourseCoursesCourseSlugCourseSlugRoute;
+    };
+    '/$lang/_course/courses/$courseSlug/_$courseSlug/review': {
+      id: '/$lang/_course/courses/$courseSlug/_$courseSlug/review';
+      path: '/review';
+      fullPath: '/$lang/courses/$courseSlug/review';
+      preLoaderRoute: typeof LangCourseCoursesCourseSlugCourseSlugReviewRouteImport;
+      parentRoute: typeof LangCourseCoursesCourseSlugCourseSlugRoute;
+    };
     '/$lang/_course/courses/$courseSlug/_$courseSlug/assignment': {
       id: '/$lang/_course/courses/$courseSlug/_$courseSlug/assignment';
       path: '/assignment';
@@ -2145,6 +2225,10 @@ interface LangCourseCoursesCourseSlugCourseSlugRouteChildren {
   LangCourseCoursesCourseSlugCourseSlugAssignmentRoute: typeof LangCourseCoursesCourseSlugCourseSlugAssignmentRoute;
   LangCourseCoursesCourseSlugCourseSlugCreditsRoute: typeof LangCourseCoursesCourseSlugCourseSlugCreditsRoute;
   LangCourseCoursesCourseSlugCourseSlugBookRoute: typeof LangCourseCoursesCourseSlugCourseSlugBookRoute;
+  LangCourseCoursesCourseSlugCourseSlugExamRoute: typeof LangCourseCoursesCourseSlugCourseSlugExamRoute;
+  LangCourseCoursesCourseSlugCourseSlugDiplomaRoute: typeof LangCourseCoursesCourseSlugCourseSlugDiplomaRoute;
+  LangCourseCoursesCourseSlugCourseSlugAiPackRoute: typeof LangCourseCoursesCourseSlugCourseSlugAiPackRoute;
+  LangCourseCoursesCourseSlugCourseSlugReviewRoute: typeof LangCourseCoursesCourseSlugCourseSlugReviewRoute;
   LangCourseCoursesCourseSlugCourseSlugOverviewRoute: typeof LangCourseCoursesCourseSlugCourseSlugOverviewRoute;
   LangCourseCoursesCourseSlugCourseSlugRetakeExamRoute: typeof LangCourseCoursesCourseSlugCourseSlugRetakeExamRoute;
   LangCourseCoursesCourseSlugCourseSlugSingleTrialExamRoute: typeof LangCourseCoursesCourseSlugCourseSlugSingleTrialExamRoute;
@@ -2161,6 +2245,14 @@ const LangCourseCoursesCourseSlugCourseSlugRouteChildren: LangCourseCoursesCours
       LangCourseCoursesCourseSlugCourseSlugCreditsRoute,
     LangCourseCoursesCourseSlugCourseSlugBookRoute:
       LangCourseCoursesCourseSlugCourseSlugBookRoute,
+    LangCourseCoursesCourseSlugCourseSlugExamRoute:
+      LangCourseCoursesCourseSlugCourseSlugExamRoute,
+    LangCourseCoursesCourseSlugCourseSlugDiplomaRoute:
+      LangCourseCoursesCourseSlugCourseSlugDiplomaRoute,
+    LangCourseCoursesCourseSlugCourseSlugAiPackRoute:
+      LangCourseCoursesCourseSlugCourseSlugAiPackRoute,
+    LangCourseCoursesCourseSlugCourseSlugReviewRoute:
+      LangCourseCoursesCourseSlugCourseSlugReviewRoute,
     LangCourseCoursesCourseSlugCourseSlugOverviewRoute:
       LangCourseCoursesCourseSlugCourseSlugOverviewRoute,
     LangCourseCoursesCourseSlugCourseSlugRetakeExamRoute:

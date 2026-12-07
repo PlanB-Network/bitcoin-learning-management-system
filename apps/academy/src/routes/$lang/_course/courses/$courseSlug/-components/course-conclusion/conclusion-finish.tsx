@@ -8,12 +8,15 @@ import { Trans, useTranslation } from 'react-i18next';
 import CertificateLockImage from '#src/assets/courses/completion-diploma-lock.webp?no-inline';
 import CertificateSelfPacedSatoshiImage from '#src/assets/courses/completion-diploma-satoshi-clear.webp?no-inline';
 import CertificateTeacherLedSatoshiImage from '#src/assets/courses/diploma-teacher-led-satoshi.webp?no-inline';
+import { academy } from '#src/brands/academy.ts';
 import { AuthorCard } from '#src/components/author-card.tsx';
 import {
   ProfessorCardReduced,
   professorHasTipsAvailable,
 } from '#src/components/professor-card.tsx';
 import { ProofreadingDesktop } from '#src/components/proofreading-progress.tsx';
+// The diploma block in browser mode
+import { ConclusionDiploma } from '#src/features/diploma/conclusion-diploma.tsx';
 import { CourseCard } from '#src/patterns/course-card.tsx';
 import { AppContext } from '#src/providers/context.tsx';
 import { filterAndRandomizeCourses } from '#src/routes/$lang/_misc/-components/certificate-display.tsx';
@@ -40,7 +43,9 @@ export const ConclusionFinish = ({
     <>
       {!isProfessorLed && <Professor course={course} addThanksTipping />}
       {!course.requiresPayment && <Credits course={course} />}
-      {hasSingleTrialExamOrAssignment ? (
+      {academy.features.diploma === 'browser' ? (
+        <ConclusionDiploma course={course} />
+      ) : hasSingleTrialExamOrAssignment ? (
         hasPassedCourseThreshold ? (
           <DiplomaTeacherLed course={course} />
         ) : null

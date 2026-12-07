@@ -2,7 +2,7 @@ import { TeachingFormat } from '@blms/constants';
 import { formatNameForURL } from '@blms/shared';
 import type { CourseProgressExtended, CourseResponse } from '@blms/types';
 import type { Tab } from '#src/components/ui/secondary-navbar.tsx';
-import { brandTabOrder } from '#src/features/course-tabs.ts';
+import { brandDiplomaTabs, brandTabOrder } from '#src/features/course-tabs.ts';
 import { getFeatureTabs } from '#src/features/registry.ts';
 import type { CourseFeatureData } from '#src/features/types.ts';
 import i18n from '#src/utils/i18n.ts';
@@ -110,8 +110,9 @@ export const getTabs = (
   );
 
   // The academy's tab order (`courseTabs`).
+  // Diploma tabs open to everyone when the diploma is taken in the browser
   return brandTabOrder(
-    tabs,
+    brandDiplomaTabs(tabs),
     `/courses/${formatNameForURL(course.name)}-${courseId}`,
   );
 };

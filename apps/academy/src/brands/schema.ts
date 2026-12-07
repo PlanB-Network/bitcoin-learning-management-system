@@ -102,6 +102,21 @@ export interface Features {
     last: readonly string[];
   };
   /**
+   * How a learner gets a course diploma. `'account'`: the course exam runs
+   * on the server, tied to an account, the certificate is timestamped.
+   * `'browser'`: anyone takes the exam in the browser (graded there, kept in
+   * localStorage, nothing sent) and prints a self-issued, unverified
+   * certificate (`src/features/diploma/`).
+   */
+  diploma: 'account' | 'browser';
+  /**
+   * Where the course exam, diploma and review live. `'chapters'`: in the
+   * last chapters, where the markdown puts them. `'tabs'`: in three course
+   * tabs, their chapters kept as cards leading to them
+   * (`src/features/final-steps/`). `'tabs'` needs `diploma: 'browser'`.
+   */
+  finalSteps: 'chapters' | 'tabs';
+  /**
    * Markdown quotes. `'planb'`: centred between big quote marks. `'book'`:
    * the course book's quote, an accent bar, a light tint, italic.
    */
@@ -120,6 +135,8 @@ export interface Features {
   tutorialNav: 'back' | 'tabs';
   /** The course book tab, made in the browser (`src/features/book/`). */
   book: boolean;
+  /** The AI pack course tab (`src/features/ai-pack/`). */
+  aiPack: boolean;
   /**
    * Origins serving the simulator engine, e.g. `https://simulator.example`.
    * A mission link to one of them opens the simulator beside the course;
@@ -158,10 +175,13 @@ export const DEFAULT_FEATURES: Features = {
     about: true,
   },
   courseTabs: { overviewHome: false, last: [] },
+  diploma: 'account',
+  finalSteps: 'chapters',
   quoteStyle: 'planb',
   coverStyle: 'square',
   tutorialNav: 'back',
   book: false,
+  aiPack: false,
   simulatorOrigins: [],
 };
 
@@ -223,6 +243,9 @@ export const brandErrors = (
       .filter((origin) => !isOrigin(origin))
       .map((origin) => `simulatorOrigins: "${origin}" is not an origin`),
   ];
+  if (features.finalSteps === 'tabs' && features.diploma !== 'browser') {
+    errors.push('finalSteps "tabs" needs diploma "browser"');
+  }
   const accent = input.identity?.accent;
   if (accent !== undefined && !isAccent(accent)) {
     errors.push(`accent "${accent}" is not a #rrggbb colour`);

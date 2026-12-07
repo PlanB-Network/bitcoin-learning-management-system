@@ -21,10 +21,12 @@ describe('academy config: defaults', () => {
       overviewHome: false,
       last: [],
     });
+    assert.strictEqual(DEFAULT_FEATURES.diploma, 'account');
+    assert.strictEqual(DEFAULT_FEATURES.finalSteps, 'chapters');
     assert.strictEqual(DEFAULT_FEATURES.quoteStyle, 'planb');
     assert.strictEqual(DEFAULT_FEATURES.coverStyle, 'square');
     assert.strictEqual(DEFAULT_FEATURES.tutorialNav, 'back');
-    const tabs = ['book'] as const;
+    const tabs = ['book', 'aiPack'] as const;
     for (const tab of tabs) {
       assert.strictEqual(DEFAULT_FEATURES[tab], false, tab);
     }
@@ -36,19 +38,21 @@ describe('academy config: defaults', () => {
       't',
       defineBrand({
         identity: { siteName: 'T' },
-        features: { sections: { labs: false } },
+        features: { aiPack: true, sections: { labs: false } },
       }),
     );
     assert.strictEqual(config.id, 't');
     assert.deepStrictEqual(config.identity, { siteName: 'T' });
     assert.deepStrictEqual(config.features, {
       ...DEFAULT_FEATURES,
+      aiPack: true,
       sections: { ...DEFAULT_FEATURES.sections, labs: false },
     });
   });
 
   it('refuse a config they cannot read, naming the academy', () => {
     for (const [input, message] of [
+      [{ features: { finalSteps: 'tabs' } }, /needs diploma "browser"/],
       [{ features: { simulatorOrigins: ['ftp://x'] } }, /not an origin/],
       [{ features: { simulatorOrigins: ['https://x/a'] } }, /not an origin/],
       [{ features: { aiAgent: true } }, /unknown feature "aiAgent"/],

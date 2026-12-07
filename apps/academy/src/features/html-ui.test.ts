@@ -19,6 +19,8 @@ const PRINTABLE_DOCUMENTS: Readonly<Record<string, string>> = {
   'features/book/book/sheets.ts': 'the book on screen',
   // the print window of the book: the same pages, one document
   'features/book/book/print.ts': 'the book printed',
+  // the self-issued certificate: shown in a shadow root, printed from a frame
+  'features/diploma/certificate.ts': 'the certificate',
 };
 
 const FORBIDDEN =
