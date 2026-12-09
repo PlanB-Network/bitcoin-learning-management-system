@@ -335,6 +335,11 @@
     },
     "liveClasses": {
       "allOtherTitle": "All other live classes",
+      "emptyState": {
+        "action": "Explore self-paced courses",
+        "description": "New teacher-led courses will appear here when dates are confirmed.",
+        "title": "No live classes scheduled"
+      },
       "liveClasses": "Live classes",
       "program": {
         "goal": "Master the Bitcoin industry with Giacomo Zucco in a 5-month program that blends theory, real-case studies, and exclusive networking opportunities.",
@@ -1292,6 +1297,7 @@
           "gradesPublished": "The grades are published.",
           "missingGradesDescription": "If grades are published, those missing grades will be replaced by 0/100.",
           "missingGradesTitle": "There are still {{count}} grades missing!",
+          "openSubmission": "Open the submitted work",
           "publishAllGrades": "Publish all grades",
           "studentDisplayName": "Student (Display name)",
           "title": "Assignment grades"
