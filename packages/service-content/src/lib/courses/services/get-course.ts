@@ -1,5 +1,6 @@
 import { firstRow } from '@blms/database';
 import type { CourseResponse } from '@blms/types';
+import { TRPCError } from '@trpc/server';
 
 import type { Dependencies } from '../../dependencies.js';
 import { getProfessorsQuery } from '../../professors/queries/get-professors.js';
@@ -16,12 +17,21 @@ export const createGetCourse = ({ postgres }: Dependencies) => {
       .then(firstRow);
 
     if (!course) {
-      throw new Error(`Course ${id} not found`);
+      throw new TRPCError({
+        code: 'NOT_FOUND',
+        message: `Course ${id} not found`,
+      });
     }
 
-    const parts = await postgres.exec(getCoursePartsQuery(id, course.language));
+    // `id` may be a legacy index (e.g. "btc204"); everything below keys on the UUID.
+    const parts = await postgres.exec(
+      getCoursePartsQuery(course.id, course.language),
+    );
     const chapters = await postgres.exec(
-      getCourseChaptersQuery({ courseId: id, language: course.language }),
+      getCourseChaptersQuery({
+        courseId: course.id,
+        language: course.language,
+      }),
     );
 
     const mainProfessors = await postgres.exec(
