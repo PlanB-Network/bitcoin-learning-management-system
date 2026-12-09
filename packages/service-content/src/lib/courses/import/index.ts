@@ -22,6 +22,8 @@ import {
   yamlToObject,
 } from '../../utils.js';
 
+import { isCourseContentFile } from './course-files.js';
+
 // --- Constants ---
 const COURSE_MAIN_FILE = 'course.yml';
 const COURSE_LOGO_FILE = 'logo.webp';
@@ -139,6 +141,13 @@ export const groupByCourse = (
       file.path.includes('/quizz/') ||
       file.path.includes('/assignments/')
     ) {
+      continue;
+    }
+
+    if (!isCourseContentFile(file.path)) {
+      console.warn(
+        `[sync] Unknown file in a course folder, skipping: ${file.path}`,
+      );
       continue;
     }
 
