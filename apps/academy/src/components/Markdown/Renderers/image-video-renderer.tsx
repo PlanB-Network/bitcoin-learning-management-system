@@ -6,9 +6,12 @@ import { isUrlFromValidVideoPlatform } from '#src/utils/misc.ts';
 export const ImageVideoRenderer = ({
   src,
   alt,
+  title,
 }: {
   src?: string;
   alt?: string;
+  // The markdown image title, `![alt](src "title")`: shown as the caption.
+  title?: string;
 }) => {
   const isMobile = useSmaller('md') || window.innerWidth < 768;
   const [isOpen, setIsOpen] = useState(false);
@@ -39,15 +42,22 @@ export const ImageVideoRenderer = ({
   }
 
   return (
-    <>
+    <figure className="m-0">
       <button
         type="button"
-        className="mx-auto flex justify-center rounded-lg pb-6 md:pt-4 last:pb-0 last:md:pb-4 p-0 bg-transparent border-0 cursor-zoom-in focus:outline-none"
+        className={`mx-auto flex justify-center rounded-lg md:pt-4 p-0 bg-transparent border-0 cursor-zoom-in focus:outline-none ${
+          title ? 'pb-2' : 'pb-6 last:pb-0 last:md:pb-4'
+        }`}
         onClick={() => (isMobile ? undefined : setIsOpen(true))}
         aria-label={`Open image${alt ? `: ${alt}` : ''}`}
       >
         <img src={src} alt={alt} className="rounded-lg" />
       </button>
+      {title && (
+        <figcaption className="mx-auto max-w-3xl px-2 pb-6 text-center text-sm italic opacity-70">
+          {title}
+        </figcaption>
+      )}
 
       {isOpen && (
         <div
@@ -68,6 +78,6 @@ export const ImageVideoRenderer = ({
           </div>
         </div>
       )}
-    </>
+    </figure>
   );
 };

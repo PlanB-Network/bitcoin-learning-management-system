@@ -3,5 +3,5 @@
 
 export interface EnvConfigEndpointResult {
   paymentsDisabled: boolean;
-  stripePublicKey: string;
+  stripePublicKey: string | null;
 }
