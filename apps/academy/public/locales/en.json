@@ -3,7 +3,6 @@
     "activeContributors": "Active contributors",
     "commitmentContent": "We have the following commitments towards the bitcoin community: \n • Remain open-source \n • Provide high-quality educational content \n • Translate our content in as many languages as possible \n • Support Bitcoin entrepreneurs in their journey",
     "commitmentTitle": "Our commitments",
-    "coreTeamAjelexRole": "Node coordinator",
     "coreTeamAsioRole": "Educational coordinator",
     "coreTeamContent": "Plan ₿ Network is a collective of hundreds of contributors, teachers, community leaders, designers, developers, and organizers. Special thanks go to the numerous people who have made Plan ₿ a reality and continue to do so each day. (Wall of contributors coming soon)",
     "coreTeamGiacomoRole": "Director and Co-founder",
@@ -336,6 +335,11 @@
     },
     "liveClasses": {
       "allOtherTitle": "All other live classes",
+      "emptyState": {
+        "action": "Explore self-paced courses",
+        "description": "New teacher-led courses will appear here when dates are confirmed.",
+        "title": "No live classes scheduled"
+      },
       "liveClasses": "Live classes",
       "program": {
         "goal": "Master the Bitcoin industry with Giacomo Zucco in a 5-month program that blends theory, real-case studies, and exclusive networking opportunities.",
@@ -1293,6 +1297,7 @@
           "gradesPublished": "The grades are published.",
           "missingGradesDescription": "If grades are published, those missing grades will be replaced by 0/100.",
           "missingGradesTitle": "There are still {{count}} grades missing!",
+          "openSubmission": "Open the submitted work",
           "publishAllGrades": "Publish all grades",
           "studentDisplayName": "Student (Display name)",
           "title": "Assignment grades"
